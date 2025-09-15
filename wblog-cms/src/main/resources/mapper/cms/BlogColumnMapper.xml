@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wisteria.cms.mapper.BlogColumnMapper">
+    
+    <resultMap type="BlogColumn" id="BlogColumnResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="status"    column="status"    />
+        <result property="introduce"    column="introduce"    />
+        <result property="img"    column="img"    />
+    </resultMap>
+
+    <sql id="selectBlogColumnVo">
+        select id, name, status, introduce, img from blog_column
+    </sql>
+
+    <select id="selectBlogColumnList" parameterType="BlogColumn" resultMap="BlogColumnResult">
+        <include refid="selectBlogColumnVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBlogColumnById" parameterType="String" resultMap="BlogColumnResult">
+        <include refid="selectBlogColumnVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBlogColumn" parameterType="BlogColumn" useGeneratedKeys="true" keyProperty="id">
+        insert into blog_column
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="status != null">status,</if>
+            <if test="introduce != null">introduce,</if>
+            <if test="img != null">img,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="status != null">#{status},</if>
+            <if test="introduce != null">#{introduce},</if>
+            <if test="img != null">#{img},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBlogColumn" parameterType="BlogColumn">
+        update blog_column
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="introduce != null">introduce = #{introduce},</if>
+            <if test="img != null">img = #{img},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBlogColumnById" parameterType="String">
+        delete from blog_column where id = #{id}
+    </delete>
+
+    <delete id="deleteBlogColumnByIds" parameterType="String">
+        delete from blog_column where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
