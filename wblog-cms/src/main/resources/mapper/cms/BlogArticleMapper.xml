@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wisteria.cms.mapper.BlogArticleMapper">
+    
+    <resultMap type="BlogArticle" id="BlogArticleResult">
+        <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="subtitle"    column="subtitle"    />
+        <result property="introduce"    column="introduce"    />
+        <result property="imgType"    column="img_type"    />
+        <result property="img"    column="img"    />
+        <result property="imgLink"    column="img_link"    />
+        <result property="content"    column="content"    />
+        <result property="contentMarkdown"    column="content_markdown"    />
+        <result property="views"    column="views"    />
+        <result property="words"    column="words"    />
+        <result property="type"    column="type"    />
+        <result property="source"    column="source"    />
+        <result property="editor"    column="editor"    />
+        <result property="status"    column="status"    />
+        <result property="tags"    column="tags"    />
+        <result property="columns"    column="columns"    />
+        <result property="classify"    column="classify"    />
+        <result property="isTop"    column="is_top"    />
+        <result property="createtime"    column="createtime"    />
+        <result property="updatetime"    column="updatetime"    />
+    </resultMap>
+
+    <sql id="selectBlogArticleVo">
+        select id, title, subtitle, introduce, img_type, img, img_link, content, content_markdown, views, words, type, source, editor, status, tags, columns, classify, is_top, createtime, updatetime from blog_article
+    </sql>
+
+    <select id="selectBlogArticleList" parameterType="BlogArticle" resultMap="BlogArticleResult">
+        <include refid="selectBlogArticleVo"/>
+        <where>  
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="subtitle != null  and subtitle != ''"> and subtitle = #{subtitle}</if>
+            <if test="introduce != null  and introduce != ''"> and introduce = #{introduce}</if>
+            <if test="imgType != null "> and img_type = #{imgType}</if>
+            <if test="img != null  and img != ''"> and img = #{img}</if>
+            <if test="imgLink != null  and imgLink != ''"> and img_link = #{imgLink}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="contentMarkdown != null  and contentMarkdown != ''"> and content_markdown = #{contentMarkdown}</if>
+            <if test="views != null  and views != ''"> and views = #{views}</if>
+            <if test="words != null  and words != ''"> and words = #{words}</if>
+            <if test="type != null "> and type = #{type}</if>
+            <if test="source != null  and source != ''"> and source = #{source}</if>
+            <if test="editor != null  and editor != ''"> and editor = #{editor}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="tags != null  and tags != ''"> and tags = #{tags}</if>
+            <if test="columns != null  and columns != ''"> and columns = #{columns}</if>
+            <if test="classify != null  and classify != ''"> and classify = #{classify}</if>
+            <if test="isTop != null "> and is_top = #{isTop}</if>
+            <if test="createtime != null "> and createtime = #{createtime}</if>
+            <if test="updatetime != null "> and updatetime = #{updatetime}</if>
+        </where>
+    </select>
+    
+    <select id="selectBlogArticleById" parameterType="String" resultMap="BlogArticleResult">
+        <include refid="selectBlogArticleVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBlogArticle" parameterType="BlogArticle" useGeneratedKeys="true" keyProperty="id">
+        insert into blog_article
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">title,</if>
+            <if test="subtitle != null">subtitle,</if>
+            <if test="introduce != null">introduce,</if>
+            <if test="imgType != null">img_type,</if>
+            <if test="img != null">img,</if>
+            <if test="imgLink != null">img_link,</if>
+            <if test="content != null and content != ''">content,</if>
+            <if test="contentMarkdown != null">content_markdown,</if>
+            <if test="views != null">views,</if>
+            <if test="words != null">words,</if>
+            <if test="type != null">type,</if>
+            <if test="source != null">source,</if>
+            <if test="editor != null and editor != ''">editor,</if>
+            <if test="status != null">status,</if>
+            <if test="tags != null">tags,</if>
+            <if test="columns != null">columns,</if>
+            <if test="classify != null">classify,</if>
+            <if test="isTop != null">is_top,</if>
+            <if test="createtime != null">createtime,</if>
+            <if test="updatetime != null">updatetime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="subtitle != null">#{subtitle},</if>
+            <if test="introduce != null">#{introduce},</if>
+            <if test="imgType != null">#{imgType},</if>
+            <if test="img != null">#{img},</if>
+            <if test="imgLink != null">#{imgLink},</if>
+            <if test="content != null and content != ''">#{content},</if>
+            <if test="contentMarkdown != null">#{contentMarkdown},</if>
+            <if test="views != null">#{views},</if>
+            <if test="words != null">#{words},</if>
+            <if test="type != null">#{type},</if>
+            <if test="source != null">#{source},</if>
+            <if test="editor != null and editor != ''">#{editor},</if>
+            <if test="status != null">#{status},</if>
+            <if test="tags != null">#{tags},</if>
+            <if test="columns != null">#{columns},</if>
+            <if test="classify != null">#{classify},</if>
+            <if test="isTop != null">#{isTop},</if>
+            <if test="createtime != null">#{createtime},</if>
+            <if test="updatetime != null">#{updatetime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBlogArticle" parameterType="BlogArticle">
+        update blog_article
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="subtitle != null">subtitle = #{subtitle},</if>
+            <if test="introduce != null">introduce = #{introduce},</if>
+            <if test="imgType != null">img_type = #{imgType},</if>
+            <if test="img != null">img = #{img},</if>
+            <if test="imgLink != null">img_link = #{imgLink},</if>
+            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="contentMarkdown != null">content_markdown = #{contentMarkdown},</if>
+            <if test="views != null">views = #{views},</if>
+            <if test="words != null">words = #{words},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="source != null">source = #{source},</if>
+            <if test="editor != null and editor != ''">editor = #{editor},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="tags != null">tags = #{tags},</if>
+            <if test="columns != null">columns = #{columns},</if>
+            <if test="classify != null">classify = #{classify},</if>
+            <if test="isTop != null">is_top = #{isTop},</if>
+            <if test="createtime != null">createtime = #{createtime},</if>
+            <if test="updatetime != null">updatetime = #{updatetime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBlogArticleById" parameterType="String">
+        delete from blog_article where id = #{id}
+    </delete>
+
+    <delete id="deleteBlogArticleByIds" parameterType="String">
+        delete from blog_article where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
