@@ -72,7 +72,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="imgType != null">img_type,</if>
             <if test="img != null">img,</if>
             <if test="imgLink != null">img_link,</if>
-            <if test="content != null and content != ''">content,</if>
+            <if test="content != null">content,</if>
             <if test="contentMarkdown != null">content_markdown,</if>
             <if test="views != null">views,</if>
             <if test="words != null">words,</if>
@@ -94,7 +94,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="imgType != null">#{imgType},</if>
             <if test="img != null">#{img},</if>
             <if test="imgLink != null">#{imgLink},</if>
-            <if test="content != null and content != ''">#{content},</if>
+            <if test="content != null">#{content},</if>
             <if test="contentMarkdown != null">#{contentMarkdown},</if>
             <if test="views != null">#{views},</if>
             <if test="words != null">#{words},</if>
@@ -120,7 +120,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="imgType != null">img_type = #{imgType},</if>
             <if test="img != null">img = #{img},</if>
             <if test="imgLink != null">img_link = #{imgLink},</if>
-            <if test="content != null and content != ''">content = #{content},</if>
+            <if test="content != null">content = #{content},</if>
             <if test="contentMarkdown != null">content_markdown = #{contentMarkdown},</if>
             <if test="views != null">views = #{views},</if>
             <if test="words != null">words = #{words},</if>

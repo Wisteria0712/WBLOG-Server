@@ -77,6 +77,15 @@ public class BlogArticleController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody BlogArticle blogArticle)
     {
+        // 添加调试日志，确保能看到接收到的数据
+        System.out.println("接收到新增文章请求:");
+        System.out.println("标题: " + blogArticle.getTitle());
+        System.out.println("编辑器类型: " + blogArticle.getEditor());
+        System.out.println("content字段长度: " + (blogArticle.getContent() != null ? blogArticle.getContent().length() : "null"));
+        System.out.println("contentMarkdown字段长度: " + (blogArticle.getContentMarkdown() != null ? blogArticle.getContentMarkdown().length() : "null"));
+        System.out.println("content前100字符: " + (blogArticle.getContent() != null ? blogArticle.getContent().substring(0, Math.min(100, blogArticle.getContent().length())) : "null"));
+        System.out.println("contentMarkdown前100字符: " + (blogArticle.getContentMarkdown() != null ? blogArticle.getContentMarkdown().substring(0, Math.min(100, blogArticle.getContentMarkdown().length())) : "null"));
+        
         return toAjax(blogArticleService.insertBlogArticle(blogArticle));
     }
 
@@ -88,6 +97,16 @@ public class BlogArticleController extends BaseController
     @PutMapping
     public AjaxResult edit(@RequestBody BlogArticle blogArticle)
     {
+        // 添加调试日志，确保能看到接收到的数据
+        System.out.println("接收到修改文章请求:");
+        System.out.println("文章ID: " + blogArticle.getId());
+        System.out.println("标题: " + blogArticle.getTitle());
+        System.out.println("编辑器类型: " + blogArticle.getEditor());
+        System.out.println("content字段长度: " + (blogArticle.getContent() != null ? blogArticle.getContent().length() : "null"));
+        System.out.println("contentMarkdown字段长度: " + (blogArticle.getContentMarkdown() != null ? blogArticle.getContentMarkdown().length() : "null"));
+        System.out.println("content前100字符: " + (blogArticle.getContent() != null ? blogArticle.getContent().substring(0, Math.min(100, blogArticle.getContent().length())) : "null"));
+        System.out.println("contentMarkdown前100字符: " + (blogArticle.getContentMarkdown() != null ? blogArticle.getContentMarkdown().substring(0, Math.min(100, blogArticle.getContentMarkdown().length())) : "null"));
+        
         return toAjax(blogArticleService.updateBlogArticle(blogArticle));
     }
 
