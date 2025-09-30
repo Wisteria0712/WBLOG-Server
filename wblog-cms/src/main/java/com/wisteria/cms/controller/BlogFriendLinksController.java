@@ -2,6 +2,8 @@ package com.wisteria.cms.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.wisteria.common.annotation.Anonymous;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,24 +25,24 @@ import com.wisteria.common.core.page.TableDataInfo;
 
 /**
  * 友链管理Controller
- * 
+ *
  * @author 
  * @date 2025-09-16
  */
+@Anonymous
 @RestController
 @RequestMapping("/cms/blogFriendLinks")
-public class BlogFriendLinksController extends BaseController
-{
+public class BlogFriendLinksController extends BaseController {
     @Autowired
     private IBlogFriendLinksService blogFriendLinksService;
 
     /**
      * 查询友链管理列表
      */
-    @PreAuthorize("@ss.hasPermi('cms:blogFriendLinks:list')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('cms:blogFriendLinks:list')")
     @GetMapping("/list")
-    public TableDataInfo list(BlogFriendLinks blogFriendLinks)
-    {
+    public TableDataInfo list(BlogFriendLinks blogFriendLinks) {
         startPage();
         List<BlogFriendLinks> list = blogFriendLinksService.selectBlogFriendLinksList(blogFriendLinks);
         return getDataTable(list);
@@ -52,8 +54,7 @@ public class BlogFriendLinksController extends BaseController
     @PreAuthorize("@ss.hasPermi('cms:blogFriendLinks:export')")
     @Log(title = "友链管理", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, BlogFriendLinks blogFriendLinks)
-    {
+    public void export(HttpServletResponse response, BlogFriendLinks blogFriendLinks) {
         List<BlogFriendLinks> list = blogFriendLinksService.selectBlogFriendLinksList(blogFriendLinks);
         ExcelUtil<BlogFriendLinks> util = new ExcelUtil<BlogFriendLinks>(BlogFriendLinks.class);
         util.exportExcel(response, list, "友链管理数据");
@@ -62,10 +63,10 @@ public class BlogFriendLinksController extends BaseController
     /**
      * 获取友链管理详细信息
      */
-    @PreAuthorize("@ss.hasPermi('cms:blogFriendLinks:query')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('cms:blogFriendLinks:query')")
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") String id)
-    {
+    public AjaxResult getInfo(@PathVariable("id") String id) {
         return success(blogFriendLinksService.selectBlogFriendLinksById(id));
     }
 
@@ -75,8 +76,7 @@ public class BlogFriendLinksController extends BaseController
     @PreAuthorize("@ss.hasPermi('cms:blogFriendLinks:add')")
     @Log(title = "友链管理", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody BlogFriendLinks blogFriendLinks)
-    {
+    public AjaxResult add(@RequestBody BlogFriendLinks blogFriendLinks) {
         return toAjax(blogFriendLinksService.insertBlogFriendLinks(blogFriendLinks));
     }
 
@@ -86,8 +86,7 @@ public class BlogFriendLinksController extends BaseController
     @PreAuthorize("@ss.hasPermi('cms:blogFriendLinks:edit')")
     @Log(title = "友链管理", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody BlogFriendLinks blogFriendLinks)
-    {
+    public AjaxResult edit(@RequestBody BlogFriendLinks blogFriendLinks) {
         return toAjax(blogFriendLinksService.updateBlogFriendLinks(blogFriendLinks));
     }
 
@@ -96,9 +95,8 @@ public class BlogFriendLinksController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('cms:blogFriendLinks:remove')")
     @Log(title = "友链管理", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable String[] ids)
-    {
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable String[] ids) {
         return toAjax(blogFriendLinksService.deleteBlogFriendLinksByIds(ids));
     }
 }

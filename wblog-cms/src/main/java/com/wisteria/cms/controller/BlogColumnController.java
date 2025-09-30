@@ -2,6 +2,8 @@ package com.wisteria.cms.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.wisteria.common.annotation.Anonymous;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,24 +25,24 @@ import com.wisteria.common.core.page.TableDataInfo;
 
 /**
  * 专栏管理Controller
- * 
+ *
  * @author 
  * @date 2025-09-15
  */
+@Anonymous
 @RestController
 @RequestMapping("/cms/blogColumn")
-public class BlogColumnController extends BaseController
-{
+public class BlogColumnController extends BaseController {
     @Autowired
     private IBlogColumnService blogColumnService;
 
     /**
      * 查询专栏管理列表
      */
-    @PreAuthorize("@ss.hasPermi('cms:blogColumn:list')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('cms:blogColumn:list')")
     @GetMapping("/list")
-    public TableDataInfo list(BlogColumn blogColumn)
-    {
+    public TableDataInfo list(BlogColumn blogColumn) {
         startPage();
         List<BlogColumn> list = blogColumnService.selectBlogColumnList(blogColumn);
         return getDataTable(list);
@@ -52,8 +54,7 @@ public class BlogColumnController extends BaseController
     @PreAuthorize("@ss.hasPermi('cms:blogColumn:export')")
     @Log(title = "专栏管理", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, BlogColumn blogColumn)
-    {
+    public void export(HttpServletResponse response, BlogColumn blogColumn) {
         List<BlogColumn> list = blogColumnService.selectBlogColumnList(blogColumn);
         ExcelUtil<BlogColumn> util = new ExcelUtil<BlogColumn>(BlogColumn.class);
         util.exportExcel(response, list, "专栏管理数据");
@@ -62,10 +63,10 @@ public class BlogColumnController extends BaseController
     /**
      * 获取专栏管理详细信息
      */
-    @PreAuthorize("@ss.hasPermi('cms:blogColumn:query')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('cms:blogColumn:query')")
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") String id)
-    {
+    public AjaxResult getInfo(@PathVariable("id") String id) {
         return success(blogColumnService.selectBlogColumnById(id));
     }
 
@@ -75,8 +76,7 @@ public class BlogColumnController extends BaseController
     @PreAuthorize("@ss.hasPermi('cms:blogColumn:add')")
     @Log(title = "专栏管理", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody BlogColumn blogColumn)
-    {
+    public AjaxResult add(@RequestBody BlogColumn blogColumn) {
         return toAjax(blogColumnService.insertBlogColumn(blogColumn));
     }
 
@@ -86,8 +86,7 @@ public class BlogColumnController extends BaseController
     @PreAuthorize("@ss.hasPermi('cms:blogColumn:edit')")
     @Log(title = "专栏管理", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody BlogColumn blogColumn)
-    {
+    public AjaxResult edit(@RequestBody BlogColumn blogColumn) {
         return toAjax(blogColumnService.updateBlogColumn(blogColumn));
     }
 
@@ -96,9 +95,8 @@ public class BlogColumnController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('cms:blogColumn:remove')")
     @Log(title = "专栏管理", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable String[] ids)
-    {
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable String[] ids) {
         return toAjax(blogColumnService.deleteBlogColumnByIds(ids));
     }
 }
