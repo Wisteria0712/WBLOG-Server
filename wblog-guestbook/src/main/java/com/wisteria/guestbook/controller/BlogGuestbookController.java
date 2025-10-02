@@ -3,6 +3,7 @@ package com.wisteria.guestbook.controller;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
+import com.wisteria.common.annotation.Anonymous;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,6 +29,7 @@ import com.wisteria.common.core.page.TableDataInfo;
  * @author 
  * @date 2025-10-02
  */
+@Anonymous
 @RestController
 @RequestMapping("/guestbook/blogGuestbook")
 public class BlogGuestbookController extends BaseController {
@@ -37,7 +39,8 @@ public class BlogGuestbookController extends BaseController {
     /**
      * 查询留言管理列表
      */
-    @PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:list')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:list')")
     @GetMapping("/list")
     public TableDataInfo list(BlogGuestbook blogGuestbook) {
         startPage();
@@ -60,7 +63,8 @@ public class BlogGuestbookController extends BaseController {
     /**
      * 获取留言管理详细信息
      */
-    @PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:query')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id) {
         return success(blogGuestbookService.selectBlogGuestbookById(id));
@@ -89,7 +93,8 @@ public class BlogGuestbookController extends BaseController {
     /**
      * 删除留言管理
      */
-    @PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:remove')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:remove')")
     @Log(title = "留言管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
     public AjaxResult remove(@PathVariable Long[] ids) {

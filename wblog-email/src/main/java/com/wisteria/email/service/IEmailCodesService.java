@@ -11,6 +11,14 @@ import com.wisteria.email.domain.EmailCodes;
  * @date 2025-10-02
  */
 public interface IEmailCodesService {
+
+    /**
+     * 发送邮箱验证码
+     *
+     * @param emailCodes
+     */
+    public void sendEmailCheckCode(EmailCodes emailCodes);
+
     /**
      * 查询邮箱验证码管理
      *

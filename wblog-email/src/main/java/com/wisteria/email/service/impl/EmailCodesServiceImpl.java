@@ -21,6 +21,15 @@ public class EmailCodesServiceImpl implements IEmailCodesService {
     private EmailCodesMapper emailCodesMapper;
 
     /**
+     * 发送邮箱验证码
+     *
+     * @param emailCodes
+     */
+    @Override
+    public void sendEmailCheckCode(EmailCodes emailCodes) {
+    }
+
+    /**
      * 查询邮箱验证码管理
      *
      * @param email 邮箱验证码管理主键

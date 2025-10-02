@@ -3,6 +3,8 @@ package com.wisteria.email.controller;
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
+import com.wisteria.common.annotation.Anonymous;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,6 +30,7 @@ import com.wisteria.common.core.page.TableDataInfo;
  * @author 
  * @date 2025-10-02
  */
+@Anonymous
 @RestController
 @RequestMapping("/email/blogEmailCodes")
 public class EmailCodesController extends BaseController {
@@ -35,9 +38,25 @@ public class EmailCodesController extends BaseController {
     private IEmailCodesService emailCodesService;
 
     /**
+     * 用户注册获取验证码
+     */
+    @Anonymous
+    @GetMapping("/register")
+    public AjaxResult register(String email) {
+        //先检查当前邮箱是否已被注册
+        EmailCodes emailCodes = emailCodesService.selectEmailCodesByEmail(email);
+        if (emailCodes != null) {
+            return error("该邮箱已注册");
+        }
+        //执行发送邮箱验证码操作
+        return success("验证码发送成功");
+    }
+
+    /**
      * 查询邮箱验证码管理列表
      */
-    @PreAuthorize("@ss.hasPermi('email:blogEmailCodes:list')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('email:blogEmailCodes:list')")
     @GetMapping("/list")
     public TableDataInfo list(EmailCodes emailCodes) {
         startPage();
@@ -60,7 +79,8 @@ public class EmailCodesController extends BaseController {
     /**
      * 获取邮箱验证码管理详细信息
      */
-    @PreAuthorize("@ss.hasPermi('email:blogEmailCodes:query')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('email:blogEmailCodes:query')")
     @GetMapping(value = "/{email}")
     public AjaxResult getInfo(@PathVariable("email") String email) {
         return success(emailCodesService.selectEmailCodesByEmail(email));
