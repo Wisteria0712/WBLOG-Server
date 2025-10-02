@@ -84,6 +84,12 @@
             <groupId>com.wisteria</groupId>
             <artifactId>wblog-guestbook</artifactId>
         </dependency>
+
+        <!-- 邮件模块-->
+        <dependency>
+            <groupId>com.wisteria</groupId>
+            <artifactId>wblog-email</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

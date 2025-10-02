@@ -245,6 +245,13 @@
                 <artifactId>wblog-guestbook</artifactId>
                 <version>${wblog.version}</version>
             </dependency>
+
+            <!-- 邮件模块-->
+            <dependency>
+                <groupId>com.wisteria</groupId>
+                <artifactId>wblog-email</artifactId>
+                <version>${wblog.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -259,6 +266,7 @@
         <module>wblog-gallery</module>
         <module>wblog-config</module>
         <module>wblog-guestbook</module>
+        <module>wblog-email</module>
     </modules>
     <packaging>pom</packaging>
 
