@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wisteria.config.mapper.BlogConfigMapper">
+
+    <resultMap type="BlogConfig" id="BlogConfigResult">
+        <result property="id" column="id"/>
+        <result property="avatar" column="avatar"/>
+        <result property="motto" column="motto"/>
+        <result property="siteName" column="site_name"/>
+        <result property="bloggerName" column="blogger_name"/>
+        <result property="commentEnabled" column="comment_enabled"/>
+        <result property="noteEnabled" column="note_enabled"/>
+        <result property="friendLinkEnabled" column="friend_link_enabled"/>
+        <result property="albumEnabled" column="album_enabled"/>
+        <result property="introBgImg" column="intro_bg_img"/>
+    </resultMap>
+
+    <sql id="selectBlogConfigVo">
+        select id,
+               avatar,
+               motto,
+               site_name,
+               blogger_name,
+               comment_enabled,
+               note_enabled,
+               friend_link_enabled,
+               album_enabled,
+               intro_bg_img
+        from blog_config
+    </sql>
+
+    <select id="selectBlogConfigList" parameterType="BlogConfig" resultMap="BlogConfigResult">
+        <include refid="selectBlogConfigVo"/>
+        <where>
+            <if test="avatar != null  and avatar != ''">and avatar = #{avatar}</if>
+            <if test="motto != null  and motto != ''">and motto = #{motto}</if>
+            <if test="siteName != null  and siteName != ''">and site_name like concat('%', #{siteName}, '%')</if>
+            <if test="bloggerName != null  and bloggerName != ''">and blogger_name like concat('%', #{bloggerName},
+                '%')
+            </if>
+            <if test="commentEnabled != null  and commentEnabled != ''">and comment_enabled = #{commentEnabled}</if>
+            <if test="noteEnabled != null  and noteEnabled != ''">and note_enabled = #{noteEnabled}</if>
+            <if test="friendLinkEnabled != null  and friendLinkEnabled != ''">and friend_link_enabled =
+                #{friendLinkEnabled}
+            </if>
+            <if test="albumEnabled != null  and albumEnabled != ''">and album_enabled = #{albumEnabled}</if>
+            <if test="introBgImg != null  and introBgImg != ''">and intro_bg_img = #{introBgImg}</if>
+        </where>
+    </select>
+
+    <select id="selectBlogConfigById" parameterType="Long" resultMap="BlogConfigResult">
+        <include refid="selectBlogConfigVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBlogConfig" parameterType="BlogConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into blog_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="avatar != null">avatar,</if>
+            <if test="motto != null">motto,</if>
+            <if test="siteName != null">site_name,</if>
+            <if test="bloggerName != null">blogger_name,</if>
+            <if test="commentEnabled != null">comment_enabled,</if>
+            <if test="noteEnabled != null">note_enabled,</if>
+            <if test="friendLinkEnabled != null">friend_link_enabled,</if>
+            <if test="albumEnabled != null">album_enabled,</if>
+            <if test="introBgImg != null">intro_bg_img,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="avatar != null">#{avatar},</if>
+            <if test="motto != null">#{motto},</if>
+            <if test="siteName != null">#{siteName},</if>
+            <if test="bloggerName != null">#{bloggerName},</if>
+            <if test="commentEnabled != null">#{commentEnabled},</if>
+            <if test="noteEnabled != null">#{noteEnabled},</if>
+            <if test="friendLinkEnabled != null">#{friendLinkEnabled},</if>
+            <if test="albumEnabled != null">#{albumEnabled},</if>
+            <if test="introBgImg != null">#{introBgImg},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBlogConfig" parameterType="BlogConfig">
+        update blog_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="motto != null">motto = #{motto},</if>
+            <if test="siteName != null">site_name = #{siteName},</if>
+            <if test="bloggerName != null">blogger_name = #{bloggerName},</if>
+            <if test="commentEnabled != null">comment_enabled = #{commentEnabled},</if>
+            <if test="noteEnabled != null">note_enabled = #{noteEnabled},</if>
+            <if test="friendLinkEnabled != null">friend_link_enabled = #{friendLinkEnabled},</if>
+            <if test="albumEnabled != null">album_enabled = #{albumEnabled},</if>
+            <if test="introBgImg != null">intro_bg_img = #{introBgImg},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBlogConfigById" parameterType="Long">
+        delete
+        from blog_config
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteBlogConfigByIds" parameterType="String">
+        delete from blog_config where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

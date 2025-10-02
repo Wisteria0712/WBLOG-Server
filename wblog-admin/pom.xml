@@ -72,6 +72,12 @@
             <groupId>com.wisteria</groupId>
             <artifactId>wblog-gallery</artifactId>
         </dependency>
+
+        <!-- 配置模块-->
+        <dependency>
+            <groupId>com.wisteria</groupId>
+            <artifactId>wblog-config</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

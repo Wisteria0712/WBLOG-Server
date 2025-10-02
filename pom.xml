@@ -231,6 +231,13 @@
                 <artifactId>wblog-gallery</artifactId>
                 <version>${wblog.version}</version>
             </dependency>
+
+            <!-- 配置模块-->
+            <dependency>
+                <groupId>com.wisteria</groupId>
+                <artifactId>wblog-config</artifactId>
+                <version>${wblog.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -243,6 +250,7 @@
         <module>wblog-common</module>
         <module>wblog-cms</module>
         <module>wblog-gallery</module>
+        <module>wblog-config</module>
     </modules>
     <packaging>pom</packaging>
 
