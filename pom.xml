@@ -238,6 +238,13 @@
                 <artifactId>wblog-config</artifactId>
                 <version>${wblog.version}</version>
             </dependency>
+
+            <!-- 留言板管理-->
+            <dependency>
+                <groupId>com.wisteria</groupId>
+                <artifactId>wblog-guestbook</artifactId>
+                <version>${wblog.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -251,6 +258,7 @@
         <module>wblog-cms</module>
         <module>wblog-gallery</module>
         <module>wblog-config</module>
+        <module>wblog-guestbook</module>
     </modules>
     <packaging>pom</packaging>
 

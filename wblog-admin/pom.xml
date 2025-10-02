@@ -78,6 +78,12 @@
             <groupId>com.wisteria</groupId>
             <artifactId>wblog-config</artifactId>
         </dependency>
+
+        <!-- 留言板模块-->
+        <dependency>
+            <groupId>com.wisteria</groupId>
+            <artifactId>wblog-guestbook</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
