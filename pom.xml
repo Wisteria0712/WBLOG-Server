@@ -224,6 +224,13 @@
                 <artifactId>wblog-cms</artifactId>
                 <version>${wblog.version}</version>
             </dependency>
+
+            <!-- 相册管理模块-->
+            <dependency>
+                <groupId>com.wisteria</groupId>
+                <artifactId>wblog-gallery</artifactId>
+                <version>${wblog.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -235,6 +242,7 @@
         <module>wblog-generator</module>
         <module>wblog-common</module>
         <module>wblog-cms</module>
+        <module>wblog-gallery</module>
     </modules>
     <packaging>pom</packaging>
 

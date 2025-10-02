@@ -66,6 +66,12 @@
             <groupId>com.wisteria</groupId>
             <artifactId>wblog-cms</artifactId>
         </dependency>
+
+        <!-- 图库管理模块-->
+        <dependency>
+            <groupId>com.wisteria</groupId>
+            <artifactId>wblog-gallery</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
