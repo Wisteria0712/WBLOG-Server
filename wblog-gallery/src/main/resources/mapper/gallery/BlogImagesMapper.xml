@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wisteria.gallery.mapper.BlogImagesMapper">
+    
+    <resultMap type="BlogImages" id="BlogImagesResult">
+        <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="status"    column="status"    />
+        <result property="pid"    column="pid"    />
+        <result property="imgPath"    column="img_path"    />
+    </resultMap>
+
+    <sql id="selectBlogImagesVo">
+        select id, title, status, pid, img_path from blog_images
+    </sql>
+
+    <select id="selectBlogImagesList" parameterType="BlogImages" resultMap="BlogImagesResult">
+        <include refid="selectBlogImagesVo"/>
+        <where>  
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="pid != null "> and pid = #{pid}</if>
+            <if test="imgPath != null  and imgPath != ''"> and img_path = #{imgPath}</if>
+        </where>
+    </select>
+    
+    <select id="selectBlogImagesById" parameterType="Long" resultMap="BlogImagesResult">
+        <include refid="selectBlogImagesVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBlogImages" parameterType="BlogImages" useGeneratedKeys="true" keyProperty="id">
+        insert into blog_images
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">title,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="pid != null">pid,</if>
+            <if test="imgPath != null and imgPath != ''">img_path,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="pid != null">#{pid},</if>
+            <if test="imgPath != null and imgPath != ''">#{imgPath},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBlogImages" parameterType="BlogImages">
+        update blog_images
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="pid != null">pid = #{pid},</if>
+            <if test="imgPath != null and imgPath != ''">img_path = #{imgPath},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBlogImagesById" parameterType="Long">
+        delete from blog_images where id = #{id}
+    </delete>
+
+    <delete id="deleteBlogImagesByIds" parameterType="String">
+        delete from blog_images where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
