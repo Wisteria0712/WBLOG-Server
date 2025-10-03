@@ -91,4 +91,24 @@ public class BlogArticleServiceImpl implements IBlogArticleService {
     public int deleteBlogArticleById(Long id) {
         return blogArticleMapper.deleteBlogArticleById(id);
     }
+
+    /**
+     * 获取文章总字数
+     *
+     * @return 文章总字数
+     */
+    @Override
+    public String getTotalWords() {
+        return String.valueOf(blogArticleMapper.getTotalWords());
+    }
+
+    /**
+     * 获取文章总阅读量
+     *
+     * @return 文章总阅读量
+     */
+    @Override
+    public String getTotalReading() {
+        return String.valueOf(blogArticleMapper.getTotalReading());
+    }
 }

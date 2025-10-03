@@ -27,7 +27,7 @@ import com.wisteria.common.core.page.TableDataInfo;
  * 全局配置Controller
  *
  * @author 
- * @date 2025-10-02
+ * @date 2025-10-03
  */
 @Anonymous
 @RestController

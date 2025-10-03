@@ -8,7 +8,7 @@ import com.wisteria.config.domain.BlogConfig;
  * 全局配置Service接口
  *
  * @author 
- * @date 2025-10-02
+ * @date 2025-10-03
  */
 public interface IBlogConfigService {
     /**

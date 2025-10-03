@@ -230,4 +230,12 @@ public class SysUserController extends BaseController {
     public AjaxResult deptTree(SysDept dept) {
         return success(deptService.selectDeptTreeList(dept));
     }
+
+    /**
+     * 获得用户总数
+     */
+    @GetMapping("/getTotalUserCount")
+    public AjaxResult getTotalUserCount() {
+        return success(userService.getTotalUserCount());
+    }
 }

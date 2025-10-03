@@ -8,7 +8,7 @@ import com.wisteria.config.domain.BlogConfig;
  * 全局配置Mapper接口
  *
  * @author 
- * @date 2025-10-02
+ * @date 2025-10-03
  */
 public interface BlogConfigMapper {
     /**

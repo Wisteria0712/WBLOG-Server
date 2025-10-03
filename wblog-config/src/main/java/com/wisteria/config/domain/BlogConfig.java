@@ -9,7 +9,7 @@ import com.wisteria.common.core.domain.BaseEntity;
  * 全局配置对象 blog_config
  *
  * @author 
- * @date 2025-10-02
+ * @date 2025-10-03
  */
 public class BlogConfig extends BaseEntity {
     private static final long serialVersionUID = 1L;
@@ -72,6 +72,18 @@ public class BlogConfig extends BaseEntity {
      */
     @Excel(name = "个人简介背景")
     private String introBgImg;
+
+    /**
+     * 个人站点
+     */
+    @Excel(name = "个人站点")
+    private String personalSite;
+
+    /**
+     * 备案信息
+     */
+    @Excel(name = "备案信息")
+    private String filingInformation;
 
     public void setId(Long id) {
         this.id = id;
@@ -153,6 +165,22 @@ public class BlogConfig extends BaseEntity {
         return introBgImg;
     }
 
+    public void setPersonalSite(String personalSite) {
+        this.personalSite = personalSite;
+    }
+
+    public String getPersonalSite() {
+        return personalSite;
+    }
+
+    public void setFilingInformation(String filingInformation) {
+        this.filingInformation = filingInformation;
+    }
+
+    public String getFilingInformation() {
+        return filingInformation;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
@@ -166,6 +194,8 @@ public class BlogConfig extends BaseEntity {
                 .append("friendLinkEnabled", getFriendLinkEnabled())
                 .append("albumEnabled", getAlbumEnabled())
                 .append("introBgImg", getIntroBgImg())
+                .append("personalSite", getPersonalSite())
+                .append("filingInformation", getFilingInformation())
                 .toString();
     }
 }

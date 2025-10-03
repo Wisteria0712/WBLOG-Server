@@ -58,4 +58,11 @@ public interface IBlogGuestbookService {
      * @return 结果
      */
     public int deleteBlogGuestbookById(Long id);
+
+    /**
+     * 获得留言总条数
+     *
+     * @return 留言总条数
+     */
+    public String getTotalGuestbookCount();
 }

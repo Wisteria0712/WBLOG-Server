@@ -58,4 +58,11 @@ public interface BlogGuestbookMapper {
      * @return 结果
      */
     public int deleteBlogGuestbookByIds(Long[] ids);
+
+    /**
+     * 获取留言总数
+     *
+     * @return 留言总数
+     */
+    public int getTotalGuestbookCount();
 }

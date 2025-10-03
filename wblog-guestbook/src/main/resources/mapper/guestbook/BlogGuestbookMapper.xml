@@ -44,6 +44,10 @@
         <include refid="selectBlogGuestbookVo"/>
         where id = #{id}
     </select>
+    <select id="getTotalGuestbookCount" resultType="java.lang.Integer">
+        select count(*)
+        from blog_guestbook
+    </select>
 
     <insert id="insertBlogGuestbook" parameterType="BlogGuestbook" useGeneratedKeys="true" keyProperty="id">
         insert into blog_guestbook

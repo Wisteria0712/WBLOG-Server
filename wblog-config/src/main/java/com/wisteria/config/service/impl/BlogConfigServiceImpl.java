@@ -12,7 +12,7 @@ import com.wisteria.config.service.IBlogConfigService;
  * 全局配置Service业务层处理
  *
  * @author 
- * @date 2025-10-02
+ * @date 2025-10-03
  */
 @Service
 public class BlogConfigServiceImpl implements IBlogConfigService {

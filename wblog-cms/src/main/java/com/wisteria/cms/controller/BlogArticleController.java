@@ -162,4 +162,20 @@ public class BlogArticleController extends BaseController {
     public AjaxResult remove(@PathVariable Long[] ids) {
         return toAjax(blogArticleService.deleteBlogArticleByIds(ids));
     }
+
+    /**
+     * 获得文章总字数
+     */
+    @GetMapping("/getTotalWords")
+    public AjaxResult getTotalWords() {
+        return success(blogArticleService.getTotalWords());
+    }
+
+    /**
+     * 获得文章总阅读量
+     */
+    @GetMapping("/getTotalReading")
+    public AjaxResult getTotalReading() {
+        return success(blogArticleService.getTotalReading());
+    }
 }

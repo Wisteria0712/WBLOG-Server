@@ -85,6 +85,15 @@
         where id = #{id}
     </select>
 
+    <select id="getTotalWords" resultType="java.lang.Integer">
+        select sum(words)
+        from blog_article
+    </select>
+    <select id="getTotalReading" resultType="java.lang.Integer">
+        select sum(views)
+        from blog_article
+    </select>
+
     <insert id="insertBlogArticle" parameterType="BlogArticle" useGeneratedKeys="true" keyProperty="id">
         insert into blog_article
         <trim prefix="(" suffix=")" suffixOverrides=",">

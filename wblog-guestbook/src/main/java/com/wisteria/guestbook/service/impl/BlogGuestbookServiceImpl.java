@@ -84,4 +84,14 @@ public class BlogGuestbookServiceImpl implements IBlogGuestbookService {
     public int deleteBlogGuestbookById(Long id) {
         return blogGuestbookMapper.deleteBlogGuestbookById(id);
     }
+
+    /**
+     * 获得留言总条数
+     *
+     * @return 留言总条数
+     */
+    @Override
+    public String getTotalGuestbookCount() {
+        return String.valueOf(blogGuestbookMapper.getTotalGuestbookCount());
+    }
 }

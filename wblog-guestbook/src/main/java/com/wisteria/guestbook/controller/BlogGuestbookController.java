@@ -102,4 +102,12 @@ public class BlogGuestbookController extends BaseController {
     public AjaxResult remove(@PathVariable Long[] ids) {
         return toAjax(blogGuestbookService.deleteBlogGuestbookByIds(ids));
     }
+
+    /**
+     * 获得留言数
+     */
+    @GetMapping("/getTotalGuestbookCount")
+    public AjaxResult getTotalGuestbookCount() {
+        return success(blogGuestbookService.getTotalGuestbookCount());
+    }
 }
