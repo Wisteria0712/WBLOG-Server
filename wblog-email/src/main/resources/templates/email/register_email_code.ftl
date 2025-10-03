@@ -9,7 +9,7 @@
             <h2 style="color: #333; text-align: center;">${title}</h2>
             <p style="font-size: 16px; line-height: 1.6;">您好，</p>
             <p style="font-size: 16px; line-height: 1.6;">您的验证码是：</p>
-            <div style="text-align: center; margin: 20px 0;">
+            <div style="text-align: center; margin: 20px 0; padding: 15px; background-color: #f9f9f9; border-radius: 4px;">
                 <span style="font-size: 24px; font-weight: bold; letter-spacing: 4px; color: #165DFF;">${code}</span>
             </div>
             <p style="font-size: 16px; line-height: 1.6;">该验证码有效期为${expireMinutes}分钟，请在有效期内使用。</p>
