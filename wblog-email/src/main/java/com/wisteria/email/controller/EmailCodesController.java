@@ -38,21 +38,6 @@ public class EmailCodesController extends BaseController {
     private IEmailCodesService emailCodesService;
 
     /**
-     * 用户注册获取验证码
-     */
-    @Anonymous
-    @GetMapping("/register")
-    public AjaxResult register(String email) {
-        //先检查当前邮箱是否已被注册
-        EmailCodes emailCodes = emailCodesService.selectEmailCodesByEmail(email);
-        if (emailCodes != null) {
-            return error("该邮箱已注册");
-        }
-        //执行发送邮箱验证码操作
-        return success("验证码发送成功");
-    }
-
-    /**
      * 查询邮箱验证码管理列表
      */
     @Anonymous

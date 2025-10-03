@@ -28,6 +28,7 @@ public class EmailCodes extends BaseEntity {
 
     /**
      * $column.columnComment
+     * 状态：0-生效中 1-已失效
      */
     @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
     private Integer status;

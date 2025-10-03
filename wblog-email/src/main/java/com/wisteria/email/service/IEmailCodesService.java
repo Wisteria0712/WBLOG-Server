@@ -13,13 +13,6 @@ import com.wisteria.email.domain.EmailCodes;
 public interface IEmailCodesService {
 
     /**
-     * 发送邮箱验证码
-     *
-     * @param emailCodes
-     */
-    public void sendEmailCheckCode(EmailCodes emailCodes);
-
-    /**
      * 查询邮箱验证码管理
      *
      * @param email 邮箱验证码管理主键
@@ -66,4 +59,11 @@ public interface IEmailCodesService {
      * @return 结果
      */
     public int deleteEmailCodesByEmail(String email);
+
+    /**
+     * 发送邮箱验证码
+     *
+     * @param email 邮箱
+     */
+    public void sendEmailCheckCode(String email);
 }

@@ -1,10 +1,12 @@
 package com.wisteria.web.controller.system;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletResponse;
 
 import com.wisteria.common.annotation.Anonymous;
+import com.wisteria.email.service.IEmailCodesService;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -54,6 +56,9 @@ public class SysUserController extends BaseController {
 
     @Autowired
     private ISysPostService postService;
+
+    @Autowired
+    private IEmailCodesService emailCodesService;
 
     /**
      * 获取用户列表
@@ -237,5 +242,21 @@ public class SysUserController extends BaseController {
     @GetMapping("/getTotalUserCount")
     public AjaxResult getTotalUserCount() {
         return success(userService.getTotalUserCount());
+    }
+
+    /**
+     * 注册获取邮箱验证码
+     */
+    @Anonymous
+    @PostMapping("/getEmailCheckCode")
+    public AjaxResult getEmailCheckCode(@RequestBody Map<String, String> request) {
+        String email = request.get("email");
+        //先检查邮箱是否存在
+        if (userService.checkEmailAlready(email)) {
+            return error("该邮箱已被注册！");
+        }
+        //邮箱没有被注册，就要开始发送邮箱验证码业务了
+        emailCodesService.sendEmailCheckCode(email);
+        return success("邮箱验证码已发送，注意查收");
     }
 }

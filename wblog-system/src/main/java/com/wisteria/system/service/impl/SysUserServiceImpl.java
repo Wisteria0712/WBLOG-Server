@@ -504,4 +504,15 @@ public class SysUserServiceImpl implements ISysUserService {
     public String getTotalUserCount() {
         return String.valueOf(userMapper.getTotalUserCount());
     }
+
+    /**
+     * 检查邮箱是否已存在
+     *
+     * @param email 邮箱
+     * @return true 已存在 false 不存在
+     */
+    @Override
+    public boolean checkEmailAlready(String email) {
+        return userMapper.checkEmailAlready(email) > 0;
+    }
 }

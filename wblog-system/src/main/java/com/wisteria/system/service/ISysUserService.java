@@ -210,4 +210,12 @@ public interface ISysUserService {
      * @return 总数
      */
     public String getTotalUserCount();
+
+    /**
+     * 检查邮箱是否已存在
+     *
+     * @param email 邮箱
+     * @return true 已存在 false 不存在
+     */
+    public boolean checkEmailAlready(String email);
 }

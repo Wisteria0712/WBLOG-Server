@@ -131,4 +131,12 @@ public interface SysUserMapper {
      * @return 用户总数
      */
     public int getTotalUserCount();
+
+    /**
+     * 检查邮箱是否已存在
+     *
+     * @param email 邮箱
+     * @return 存在返回1
+     */
+    public int checkEmailAlready(String email);
 }
