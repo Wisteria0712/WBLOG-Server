@@ -3,6 +3,7 @@ package com.wisteria.guestbook.domain;
 import java.util.Date;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.wisteria.common.annotation.Excel;
@@ -59,10 +60,12 @@ public class BlogGuestbook extends BaseEntity {
     private String uid;
 
     /**
-     * 发布时间
+     * 发布时间（包含时分秒）
+     * 修复：前端仅显示日期的问题，统一序列化为完整时间字符串
      */
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "发布时间", width = 30, dateFormat = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "发布时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
     private Date publicTime;
 
     public void setId(Long id) {
