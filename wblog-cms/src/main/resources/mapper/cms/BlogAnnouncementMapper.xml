@@ -1,35 +1,37 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.wisteria.cms.mapper.BlogAnnouncementMapper">
-    
+
     <resultMap type="BlogAnnouncement" id="BlogAnnouncementResult">
-        <result property="id"    column="id"    />
-        <result property="title"    column="title"    />
-        <result property="content"    column="content"    />
-        <result property="status"    column="status"    />
-        <result property="priority"    column="priority"    />
-        <result property="publicTime"    column="public_time"    />
-        <result property="updatetime"    column="updatetime"    />
+        <result property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="status" column="status"/>
+        <result property="priority" column="priority"/>
+        <result property="publicTime" column="public_time"/>
+        <result property="updatetime" column="updatetime"/>
     </resultMap>
 
     <sql id="selectBlogAnnouncementVo">
-        select id, title, content, status, priority, public_time, updatetime from blog_announcement
+        select id, title, content, status, priority, public_time, updatetime
+        from blog_announcement
     </sql>
 
     <select id="selectBlogAnnouncementList" parameterType="BlogAnnouncement" resultMap="BlogAnnouncementResult">
         <include refid="selectBlogAnnouncementVo"/>
-        <where>  
-            <if test="title != null  and title != ''"> and title = #{title}</if>
-            <if test="content != null  and content != ''"> and content = #{content}</if>
-            <if test="status != null  and status != ''"> and status = #{status}</if>
-            <if test="priority != null  and priority != ''"> and priority = #{priority}</if>
-            <if test="publicTime != null "> and public_time = #{publicTime}</if>
-            <if test="updatetime != null "> and updatetime = #{updatetime}</if>
+        <where>
+            <!--<if test="title != null  and title != ''">and title = #{title}</if>-->
+            <if test="title != null  and title != ''">and title like concat('%',#{title},'%')</if>
+            <if test="content != null  and content != ''">and content = #{content}</if>
+            <if test="status != null  and status != ''">and status = #{status}</if>
+            <if test="priority != null  and priority != ''">and priority = #{priority}</if>
+            <if test="publicTime != null ">and public_time = #{publicTime}</if>
+            <if test="updatetime != null ">and updatetime = #{updatetime}</if>
         </where>
     </select>
-    
+
     <select id="selectBlogAnnouncementById" parameterType="Long" resultMap="BlogAnnouncementResult">
         <include refid="selectBlogAnnouncementVo"/>
         where id = #{id}
@@ -44,7 +46,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="priority != null">priority,</if>
             <if test="publicTime != null">public_time,</if>
             <if test="updatetime != null">updatetime,</if>
-         </trim>
+        </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="title != null and title != ''">#{title},</if>
             <if test="content != null and content != ''">#{content},</if>
@@ -52,7 +54,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="priority != null">#{priority},</if>
             <if test="publicTime != null">#{publicTime},</if>
             <if test="updatetime != null">#{updatetime},</if>
-         </trim>
+        </trim>
     </insert>
 
     <update id="updateBlogAnnouncement" parameterType="BlogAnnouncement">
@@ -69,11 +71,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </update>
 
     <delete id="deleteBlogAnnouncementById" parameterType="Long">
-        delete from blog_announcement where id = #{id}
+        delete
+        from blog_announcement
+        where id = #{id}
     </delete>
 
     <delete id="deleteBlogAnnouncementByIds" parameterType="String">
-        delete from blog_announcement where id in 
+        delete from blog_announcement where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>
