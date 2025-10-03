@@ -73,7 +73,8 @@ public class BlogGuestbookController extends BaseController {
     /**
      * 新增留言管理
      */
-    @PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:add')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:add')")
     @Log(title = "留言管理", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody BlogGuestbook blogGuestbook) {
@@ -83,7 +84,8 @@ public class BlogGuestbookController extends BaseController {
     /**
      * 修改留言管理
      */
-    @PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:edit')")
+    @Anonymous
+    //@PreAuthorize("@ss.hasPermi('guestbook:blogGuestbook:edit')")
     @Log(title = "留言管理", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody BlogGuestbook blogGuestbook) {
