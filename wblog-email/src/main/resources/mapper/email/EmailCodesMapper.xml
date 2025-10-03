@@ -27,6 +27,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectEmailCodesByEmail" parameterType="String" resultMap="EmailCodesResult">
         <include refid="selectEmailCodesVo"/>
         where email = #{email}
+        order by create_time desc
+        limit 1
     </select>
 
     <insert id="insertEmailCodes" parameterType="EmailCodes">

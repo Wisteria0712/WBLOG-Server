@@ -17,6 +17,7 @@ import com.wisteria.common.exception.user.CaptchaExpireException;
 import com.wisteria.common.utils.MessageUtils;
 import com.wisteria.common.utils.SecurityUtils;
 import com.wisteria.common.utils.StringUtils;
+import com.wisteria.common.utils.DateUtils;
 import com.wisteria.framework.manager.AsyncManager;
 import com.wisteria.framework.manager.factory.AsyncFactory;
 import com.wisteria.system.service.ISysConfigService;
@@ -53,9 +54,8 @@ public class SysRegisterService {
         String email = registerBody.getEmail();
         String emailCode = registerBody.getEmailCode();
         log.info("用户名:{}", username);
-        log.info("密码:{}", password);
+        // 避免日志泄露敏感信息：不记录明文密码与验证码
         log.info("邮箱:{}", email);
-        log.info("邮箱验证码:{}", emailCode);
         SysUser sysUser = new SysUser();
         sysUser.setUserName(username);
 
@@ -127,9 +127,30 @@ public class SysRegisterService {
      * 校验邮箱验证码
      */
     public boolean validateEmailCode(String email, String code) {
-        //先查询验证码表中是否有该邮箱的验证码
-        EmailCodes emailCodes = emailCodesMapper.selectEmailCodesByEmail(email);
-        log.info("邮箱验证码对象:{}", emailCodes);
-        return emailCodes != null && code.equals(emailCodes.getCode()) && emailCodes.getStatus() == 0;
+        // 规范化输入并查询最新验证码
+        String normalizedEmail = (email == null ? "" : email.trim().toLowerCase());
+        String inputCode = (code == null ? "" : code.trim());
+        EmailCodes emailCodes = emailCodesMapper.selectEmailCodesByEmail(normalizedEmail);
+        // 不记录验证码细节，避免泄露
+        if (emailCodes == null || emailCodes.getStatus() == null || emailCodes.getStatus() != 0) {
+            return false;
+        }
+        // 校验验证码是否匹配
+        if (!inputCode.equals(emailCodes.getCode())) {
+            return false;
+        }
+        // 校验是否过期（与邮件模板一致：15分钟）
+        final long expireMillis = 15 * 60_000L;
+        if (emailCodes.getCreateTime() == null) {
+            return false;
+        }
+        long elapsed = DateUtils.getNowDate().getTime() - emailCodes.getCreateTime().getTime();
+        if (elapsed > expireMillis) {
+            // 过期则置为失效，防止重复使用
+            emailCodes.setStatus(1);
+            emailCodesMapper.updateEmailCodes(emailCodes);
+            return false;
+        }
+        return true;
     }
 }

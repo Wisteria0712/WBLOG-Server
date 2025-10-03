@@ -251,12 +251,20 @@ public class SysUserController extends BaseController {
     @PostMapping("/getEmailCheckCode")
     public AjaxResult getEmailCheckCode(@RequestBody Map<String, String> request) {
         String email = request.get("email");
+        // 基础校验与规范化
+        if (com.wisteria.common.utils.StringUtils.isEmpty(email)) {
+            return error("邮箱不能为空");
+        }
+        String normalizedEmail = email.trim().toLowerCase();
+        if (!normalizedEmail.contains("@")) {
+            return error("邮箱格式不正确");
+        }
         //先检查邮箱是否存在
-        if (userService.checkEmailAlready(email)) {
+        if (userService.checkEmailAlready(normalizedEmail)) {
             return error("该邮箱已被注册！");
         }
         //邮箱没有被注册，就要开始发送邮箱验证码业务了
-        emailCodesService.sendEmailCheckCode(email);
+        emailCodesService.sendEmailCheckCode(normalizedEmail);
         return success("邮箱验证码已发送，注意查收");
     }
 }
