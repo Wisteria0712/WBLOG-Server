@@ -223,7 +223,7 @@ public class EmailCodesServiceImpl implements IEmailCodesService {
             //准备模板数据
             Map<String, Object> templateData = new HashMap<>();
             templateData.put("code", checkCode);
-            templateData.put("title", title);
+            templateData.put("title", "邮箱验证码");
             // 可以添加更多需要在模板中使用的变量
             templateData.put("currentDate", new SimpleDateFormat("yyyy-MM-dd").format(new Date()));
             //templateData.put("expireMinutes", 15);
