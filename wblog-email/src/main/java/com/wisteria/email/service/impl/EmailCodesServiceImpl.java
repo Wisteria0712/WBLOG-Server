@@ -226,7 +226,7 @@ public class EmailCodesServiceImpl implements IEmailCodesService {
             templateData.put("title", title);
             // 可以添加更多需要在模板中使用的变量
             templateData.put("currentDate", new SimpleDateFormat("yyyy-MM-dd").format(new Date()));
-            templateData.put("expireMinutes", 15); // 验证码有效期
+            //templateData.put("expireMinutes", 15);
             // 渲染模板为HTML字符串
             StringWriter stringWriter = new StringWriter();
             template.process(templateData, stringWriter);
