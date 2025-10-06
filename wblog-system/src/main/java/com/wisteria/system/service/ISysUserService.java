@@ -218,4 +218,11 @@ public interface ISysUserService {
      * @return true 已存在 false 不存在
      */
     public boolean checkEmailAlready(String email);
+
+    /**
+     * 删除用户
+     *
+     * @param id 用户id
+     */
+    public void delId4User(long id);
 }

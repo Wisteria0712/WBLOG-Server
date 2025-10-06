@@ -94,4 +94,25 @@ public class BlogGuestbookServiceImpl implements IBlogGuestbookService {
     public String getTotalGuestbookCount() {
         return String.valueOf(blogGuestbookMapper.getTotalGuestbookCount());
     }
+
+    /**
+     * 根据用户id修改昵称
+     *
+     * @param l 用户id
+     */
+    @Override
+    public void updateNickName4UserId(long l) {
+        blogGuestbookMapper.updateNickName4UserId(l);
+    }
+
+    /**
+     * 根据用户id修改已有留言的昵称
+     *
+     * @param userId   用户id
+     * @param nickName 昵称
+     */
+    @Override
+    public void changeNickname4Already(Long userId, String nickName) {
+        blogGuestbookMapper.changeNickname4Already(userId, nickName);
+    }
 }

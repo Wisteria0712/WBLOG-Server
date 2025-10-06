@@ -85,6 +85,18 @@
         where id = #{id}
     </update>
 
+    <update id="updateNickName4UserId">
+        update blog_guestbook
+        set nickname = '账号已注销'
+        where uid = #{uid}
+    </update>
+
+    <update id="changeNickname4Already">
+        update blog_guestbook
+        set nickname = #{nickName}
+        where uid = #{userId}
+    </update>
+
     <delete id="deleteBlogGuestbookById" parameterType="Long">
         delete
         from blog_guestbook

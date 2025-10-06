@@ -139,4 +139,11 @@ public interface SysUserMapper {
      * @return 存在返回1
      */
     public int checkEmailAlready(String email);
+
+    /**
+     * 根据用户id删除用户
+     *
+     * @param id 用户id
+     */
+    public void delId4User(long id);
 }

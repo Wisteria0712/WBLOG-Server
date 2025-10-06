@@ -65,4 +65,19 @@ public interface BlogGuestbookMapper {
      * @return 留言总数
      */
     public int getTotalGuestbookCount();
+
+    /**
+     * 根据用户id修改留言昵称
+     *
+     * @param l 用户id
+     */
+    public void updateNickName4UserId(long l);
+
+    /**
+     * 根据用户id修改昵称
+     *
+     * @param userId   用户id
+     * @param nickName 昵称
+     */
+    public void changeNickname4Already(Long userId, String nickName);
 }

@@ -7,6 +7,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.wisteria.common.annotation.Anonymous;
 import com.wisteria.email.service.IEmailCodesService;
+import com.wisteria.guestbook.service.IBlogGuestbookService;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -59,6 +60,9 @@ public class SysUserController extends BaseController {
 
     @Autowired
     private IEmailCodesService emailCodesService;
+
+    @Autowired
+    private IBlogGuestbookService blogGuestbookService;
 
     /**
      * 获取用户列表
@@ -269,5 +273,20 @@ public class SysUserController extends BaseController {
         //邮箱没有被注册，就要开始发送邮箱验证码业务了
         emailCodesService.sendEmailCheckCode(normalizedEmail);
         return success("邮箱验证码已发送，注意查收");
+    }
+
+    /**
+     * 注销账号
+     */
+    @Anonymous
+    @PostMapping("/delId4User")
+    public AjaxResult delId4User(@RequestBody Map<String, String> request) {
+        //获得用户id
+        String userId = request.get("userId");
+        //删除用户
+        userService.delId4User(Long.parseLong(userId));
+        //将该用户的留言昵称修改为账号已注销
+        blogGuestbookService.updateNickName4UserId(Long.parseLong(userId));
+        return success("账号已注销");
     }
 }

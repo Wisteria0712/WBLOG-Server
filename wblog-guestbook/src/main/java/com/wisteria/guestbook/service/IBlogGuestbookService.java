@@ -65,4 +65,19 @@ public interface IBlogGuestbookService {
      * @return 留言总条数
      */
     public String getTotalGuestbookCount();
+
+    /**
+     * 根据用户id修改昵称
+     *
+     * @param l 用户id
+     */
+    public void updateNickName4UserId(long l);
+
+    /**
+     * 根据用户id修改已有留言的昵称
+     *
+     * @param userId   用户id
+     * @param nickName 昵称
+     */
+    public void changeNickname4Already(Long userId, String nickName);
 }

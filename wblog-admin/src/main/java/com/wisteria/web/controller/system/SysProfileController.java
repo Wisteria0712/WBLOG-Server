@@ -3,6 +3,7 @@ package com.wisteria.web.controller.system;
 import java.util.Map;
 
 import com.wisteria.common.annotation.Anonymous;
+import com.wisteria.guestbook.service.IBlogGuestbookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -41,6 +42,9 @@ public class SysProfileController extends BaseController {
     @Autowired
     private TokenService tokenService;
 
+    @Autowired
+    private IBlogGuestbookService blogGuestbookService;
+
     /**
      * 个人信息
      */
@@ -63,10 +67,15 @@ public class SysProfileController extends BaseController {
     public AjaxResult updateProfile(@RequestBody SysUser user) {
         LoginUser loginUser = getLoginUser();
         SysUser currentUser = loginUser.getUser();
-        currentUser.setNickName(user.getNickName());
+        String nickName = user.getNickName();
+        currentUser.setNickName(nickName);
         currentUser.setEmail(user.getEmail());
         currentUser.setPhonenumber(user.getPhonenumber());
         currentUser.setSex(user.getSex());
+        //获得当前用户的uid
+        Long userId = currentUser.getUserId();
+        //更新留言板用户昵称
+        blogGuestbookService.changeNickname4Already(userId, nickName);
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(currentUser)) {
             return error("修改用户'" + loginUser.getUsername() + "'失败，手机号码已存在");
         }

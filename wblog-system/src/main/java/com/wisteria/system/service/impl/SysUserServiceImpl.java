@@ -515,4 +515,14 @@ public class SysUserServiceImpl implements ISysUserService {
     public boolean checkEmailAlready(String email) {
         return userMapper.checkEmailAlready(email) > 0;
     }
+
+    /**
+     * 删除用户
+     *
+     * @param id 用户id
+     */
+    @Override
+    public void delId4User(long id) {
+        userMapper.delId4User(id);
+    }
 }
