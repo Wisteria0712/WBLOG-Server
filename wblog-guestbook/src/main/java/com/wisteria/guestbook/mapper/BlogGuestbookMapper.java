@@ -3,6 +3,7 @@ package com.wisteria.guestbook.mapper;
 import java.util.List;
 
 import com.wisteria.guestbook.domain.BlogGuestbook;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 留言管理Mapper接口
@@ -79,5 +80,5 @@ public interface BlogGuestbookMapper {
      * @param userId   用户id
      * @param nickName 昵称
      */
-    public void changeNickname4Already(Long userId, String nickName);
+    public void changeNickname4Already(@Param("userId") Long userId, @Param("nickName") String nickName);
 }
