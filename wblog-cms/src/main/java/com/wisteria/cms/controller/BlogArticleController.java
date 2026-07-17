@@ -84,8 +84,10 @@ public class BlogArticleController extends BaseController {
         //将旧的数据复制给新的对象
         BlogArticle newBlogArticle = SerializationUtils.clone(blogArticle);
         String content = blogArticle.getContent();
-        CountResult countResult = countChineseAndLetters(content);
-        newBlogArticle.setWords(countResult.chineseCount + countResult.letterCount + "");
+        if (content != null && !content.isEmpty()) {
+            CountResult countResult = countChineseAndLetters(content);
+            newBlogArticle.setWords(countResult.chineseCount + countResult.letterCount + "");
+        }
         logger.info("复制后的数据：{}", newBlogArticle);
         return toAjax(blogArticleService.insertBlogArticle(newBlogArticle));
     }
@@ -100,8 +102,10 @@ public class BlogArticleController extends BaseController {
         logger.info("修改文章管理：{}", blogArticle);
         BlogArticle newBlogArticle = SerializationUtils.clone(blogArticle);
         String content = blogArticle.getContent();
-        CountResult countResult = countChineseAndLetters(content);
-        newBlogArticle.setWords(countResult.chineseCount + countResult.letterCount + "");
+        if (content != null && !content.isEmpty()) {
+            CountResult countResult = countChineseAndLetters(content);
+            newBlogArticle.setWords(countResult.chineseCount + countResult.letterCount + "");
+        }
         logger.info("修改后的数据：{}", newBlogArticle);
         return toAjax(blogArticleService.updateBlogArticle(newBlogArticle));
     }
