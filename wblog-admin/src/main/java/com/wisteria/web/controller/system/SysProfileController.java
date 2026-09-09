@@ -1,20 +1,8 @@
 package com.wisteria.web.controller.system;
 
-import java.util.Map;
-
 import com.wisteria.common.annotation.Anonymous;
-import com.wisteria.guestbook.service.IBlogGuestbookService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MultipartFile;
 import com.wisteria.common.annotation.Log;
-import com.wisteria.common.config.RuoYiConfig;
+import com.wisteria.common.config.WblogConfig;
 import com.wisteria.common.core.controller.BaseController;
 import com.wisteria.common.core.domain.AjaxResult;
 import com.wisteria.common.core.domain.entity.SysUser;
@@ -25,7 +13,13 @@ import com.wisteria.common.utils.StringUtils;
 import com.wisteria.common.utils.file.FileUploadUtils;
 import com.wisteria.common.utils.file.MimeTypeUtils;
 import com.wisteria.framework.web.service.TokenService;
+import com.wisteria.guestbook.service.IBlogGuestbookService;
 import com.wisteria.system.service.ISysUserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.Map;
 
 /**
  * 个人信息 业务处理
@@ -125,7 +119,7 @@ public class SysProfileController extends BaseController {
     public AjaxResult avatar(@RequestParam("avatarfile") MultipartFile file) throws Exception {
         if (!file.isEmpty()) {
             LoginUser loginUser = getLoginUser();
-            String avatar = FileUploadUtils.upload(RuoYiConfig.getAvatarPath(), file, MimeTypeUtils.IMAGE_EXTENSION);
+            String avatar = FileUploadUtils.upload(WblogConfig.getAvatarPath(), file, MimeTypeUtils.IMAGE_EXTENSION);
             if (userService.updateUserAvatar(loginUser.getUsername(), avatar)) {
                 AjaxResult ajax = AjaxResult.success();
                 ajax.put("imgUrl", avatar);

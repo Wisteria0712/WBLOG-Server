@@ -1,17 +1,17 @@
 package com.wisteria.config.service.impl;
 
-import java.util.List;
-
+import com.wisteria.config.domain.BlogConfig;
+import com.wisteria.config.mapper.BlogConfigMapper;
+import com.wisteria.config.service.IBlogConfigService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.wisteria.config.mapper.BlogConfigMapper;
-import com.wisteria.config.domain.BlogConfig;
-import com.wisteria.config.service.IBlogConfigService;
+
+import java.util.List;
 
 /**
  * 全局配置Service业务层处理
  *
- * @author 
+ * @author
  * @date 2025-10-03
  */
 @Service

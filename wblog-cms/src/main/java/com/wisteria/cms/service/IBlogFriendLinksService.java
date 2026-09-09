@@ -1,19 +1,19 @@
 package com.wisteria.cms.service;
 
-import java.util.List;
 import com.wisteria.cms.domain.BlogFriendLinks;
+
+import java.util.List;
 
 /**
  * 友链管理Service接口
- * 
- * @author 
+ *
+ * @author
  * @date 2025-09-16
  */
-public interface IBlogFriendLinksService 
-{
+public interface IBlogFriendLinksService {
     /**
      * 查询友链管理
-     * 
+     *
      * @param id 友链管理主键
      * @return 友链管理
      */
@@ -21,7 +21,7 @@ public interface IBlogFriendLinksService
 
     /**
      * 查询友链管理列表
-     * 
+     *
      * @param blogFriendLinks 友链管理
      * @return 友链管理集合
      */
@@ -29,7 +29,7 @@ public interface IBlogFriendLinksService
 
     /**
      * 新增友链管理
-     * 
+     *
      * @param blogFriendLinks 友链管理
      * @return 结果
      */
@@ -37,7 +37,7 @@ public interface IBlogFriendLinksService
 
     /**
      * 修改友链管理
-     * 
+     *
      * @param blogFriendLinks 友链管理
      * @return 结果
      */
@@ -45,7 +45,7 @@ public interface IBlogFriendLinksService
 
     /**
      * 批量删除友链管理
-     * 
+     *
      * @param ids 需要删除的友链管理主键集合
      * @return 结果
      */
@@ -53,7 +53,7 @@ public interface IBlogFriendLinksService
 
     /**
      * 删除友链管理信息
-     * 
+     *
      * @param id 友链管理主键
      * @return 结果
      */

@@ -1,13 +1,13 @@
 package com.wisteria.config.mapper;
 
-import java.util.List;
-
 import com.wisteria.config.domain.BlogConfig;
+
+import java.util.List;
 
 /**
  * 全局配置Mapper接口
  *
- * @author 
+ * @author
  * @date 2025-10-03
  */
 public interface BlogConfigMapper {

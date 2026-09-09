@@ -1,17 +1,17 @@
 package com.wisteria.guestbook.service.impl;
 
-import java.util.List;
-
+import com.wisteria.guestbook.domain.BlogGuestbook;
+import com.wisteria.guestbook.mapper.BlogGuestbookMapper;
+import com.wisteria.guestbook.service.IBlogGuestbookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.wisteria.guestbook.mapper.BlogGuestbookMapper;
-import com.wisteria.guestbook.domain.BlogGuestbook;
-import com.wisteria.guestbook.service.IBlogGuestbookService;
+
+import java.util.List;
 
 /**
  * 留言管理Service业务层处理
  *
- * @author 
+ * @author
  * @date 2025-10-02
  */
 @Service

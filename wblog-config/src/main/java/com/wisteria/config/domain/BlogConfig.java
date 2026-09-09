@@ -1,14 +1,14 @@
 package com.wisteria.config.domain;
 
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.wisteria.common.annotation.Excel;
 import com.wisteria.common.core.domain.BaseEntity;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
  * 全局配置对象 blog_config
  *
- * @author 
+ * @author
  * @date 2025-10-03
  */
 public class BlogConfig extends BaseEntity {

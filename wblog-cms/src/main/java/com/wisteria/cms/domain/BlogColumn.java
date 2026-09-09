@@ -1,97 +1,96 @@
 package com.wisteria.cms.domain;
 
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.wisteria.common.annotation.Excel;
 import com.wisteria.common.core.domain.BaseEntity;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
  * 专栏管理对象 blog_column
- * 
- * @author 
+ *
+ * @author
  * @date 2025-09-15
  */
-public class BlogColumn extends BaseEntity
-{
+public class BlogColumn extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
-    /** 专栏ID */
+    /**
+     * 专栏ID
+     */
     private String id;
 
-    /** 专栏名称 */
+    /**
+     * 专栏名称
+     */
     @Excel(name = "专栏名称")
     private String name;
 
-    /** 专栏状态 */
+    /**
+     * 专栏状态
+     */
     @Excel(name = "专栏状态")
     private Integer status;
 
-    /** 专栏介绍 */
+    /**
+     * 专栏介绍
+     */
     @Excel(name = "专栏介绍")
     private String introduce;
 
-    /** 专栏封面 */
+    /**
+     * 专栏封面
+     */
     @Excel(name = "专栏封面")
     private String img;
 
-    public void setId(String id) 
-    {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public String getId() 
-    {
+    public String getId() {
         return id;
     }
 
-    public void setName(String name) 
-    {
+    public void setName(String name) {
         this.name = name;
     }
 
-    public String getName() 
-    {
+    public String getName() {
         return name;
     }
 
-    public void setStatus(Integer status) 
-    {
+    public void setStatus(Integer status) {
         this.status = status;
     }
 
-    public Integer getStatus() 
-    {
+    public Integer getStatus() {
         return status;
     }
 
-    public void setIntroduce(String introduce) 
-    {
+    public void setIntroduce(String introduce) {
         this.introduce = introduce;
     }
 
-    public String getIntroduce() 
-    {
+    public String getIntroduce() {
         return introduce;
     }
 
-    public void setImg(String img) 
-    {
+    public void setImg(String img) {
         this.img = img;
     }
 
-    public String getImg() 
-    {
+    public String getImg() {
         return img;
     }
 
     @Override
     public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("id", getId())
-            .append("name", getName())
-            .append("status", getStatus())
-            .append("introduce", getIntroduce())
-            .append("img", getImg())
-            .toString();
+        return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
+                .append("id", getId())
+                .append("name", getName())
+                .append("status", getStatus())
+                .append("introduce", getIntroduce())
+                .append("img", getImg())
+                .toString();
     }
 }

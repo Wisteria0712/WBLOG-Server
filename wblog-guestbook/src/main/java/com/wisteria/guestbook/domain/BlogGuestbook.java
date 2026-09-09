@@ -1,18 +1,18 @@
 package com.wisteria.guestbook.domain;
 
-import java.util.Date;
-
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.wisteria.common.annotation.Excel;
 import com.wisteria.common.core.domain.BaseEntity;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 /**
  * 留言管理对象 blog_guestbook
  *
- * @author 
+ * @author
  * @date 2025-10-02
  */
 public class BlogGuestbook extends BaseEntity {

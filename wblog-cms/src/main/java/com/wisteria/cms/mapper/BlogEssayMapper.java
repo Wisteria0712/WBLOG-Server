@@ -1,19 +1,19 @@
 package com.wisteria.cms.mapper;
 
-import java.util.List;
 import com.wisteria.cms.domain.BlogEssay;
+
+import java.util.List;
 
 /**
  * 随笔管理Mapper接口
- * 
- * @author 
+ *
+ * @author
  * @date 2025-09-15
  */
-public interface BlogEssayMapper 
-{
+public interface BlogEssayMapper {
     /**
      * 查询随笔管理
-     * 
+     *
      * @param id 随笔管理主键
      * @return 随笔管理
      */
@@ -21,7 +21,7 @@ public interface BlogEssayMapper
 
     /**
      * 查询随笔管理列表
-     * 
+     *
      * @param blogEssay 随笔管理
      * @return 随笔管理集合
      */
@@ -29,7 +29,7 @@ public interface BlogEssayMapper
 
     /**
      * 新增随笔管理
-     * 
+     *
      * @param blogEssay 随笔管理
      * @return 结果
      */
@@ -37,7 +37,7 @@ public interface BlogEssayMapper
 
     /**
      * 修改随笔管理
-     * 
+     *
      * @param blogEssay 随笔管理
      * @return 结果
      */
@@ -45,7 +45,7 @@ public interface BlogEssayMapper
 
     /**
      * 删除随笔管理
-     * 
+     *
      * @param id 随笔管理主键
      * @return 结果
      */
@@ -53,7 +53,7 @@ public interface BlogEssayMapper
 
     /**
      * 批量删除随笔管理
-     * 
+     *
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */

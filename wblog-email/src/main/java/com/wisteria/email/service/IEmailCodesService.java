@@ -1,13 +1,13 @@
 package com.wisteria.email.service;
 
-import java.util.List;
-
 import com.wisteria.email.domain.EmailCodes;
+
+import java.util.List;
 
 /**
  * 邮箱验证码管理Service接口
  *
- * @author 
+ * @author
  * @date 2025-10-02
  */
 public interface IEmailCodesService {

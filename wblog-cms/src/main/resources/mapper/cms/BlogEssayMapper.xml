@@ -1,35 +1,36 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.wisteria.cms.mapper.BlogEssayMapper">
-    
+
     <resultMap type="BlogEssay" id="BlogEssayResult">
-        <result property="id"    column="id"    />
-        <result property="title"    column="title"    />
-        <result property="status"    column="status"    />
-        <result property="content"    column="content"    />
-        <result property="color"    column="color"    />
-        <result property="createtime"    column="createtime"    />
-        <result property="updatetime"    column="updatetime"    />
+        <result property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="status" column="status"/>
+        <result property="content" column="content"/>
+        <result property="color" column="color"/>
+        <result property="createtime" column="createtime"/>
+        <result property="updatetime" column="updatetime"/>
     </resultMap>
 
     <sql id="selectBlogEssayVo">
-        select id, title, status, content, color, createtime, updatetime from blog_essay
+        select id, title, status, content, color, createtime, updatetime
+        from blog_essay
     </sql>
 
     <select id="selectBlogEssayList" parameterType="BlogEssay" resultMap="BlogEssayResult">
         <include refid="selectBlogEssayVo"/>
-        <where>  
-            <if test="title != null  and title != ''"> and title = #{title}</if>
-            <if test="status != null "> and status = #{status}</if>
-            <if test="content != null  and content != ''"> and content = #{content}</if>
-            <if test="color != null  and color != ''"> and color = #{color}</if>
-            <if test="createtime != null "> and createtime = #{createtime}</if>
-            <if test="updatetime != null "> and updatetime = #{updatetime}</if>
+        <where>
+            <if test="title != null  and title != ''">and title = #{title}</if>
+            <if test="status != null ">and status = #{status}</if>
+            <if test="content != null  and content != ''">and content = #{content}</if>
+            <if test="color != null  and color != ''">and color = #{color}</if>
+            <if test="createtime != null ">and createtime = #{createtime}</if>
+            <if test="updatetime != null ">and updatetime = #{updatetime}</if>
         </where>
     </select>
-    
+
     <select id="selectBlogEssayById" parameterType="String" resultMap="BlogEssayResult">
         <include refid="selectBlogEssayVo"/>
         where id = #{id}
@@ -44,7 +45,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="color != null">color,</if>
             <if test="createtime != null">createtime,</if>
             <if test="updatetime != null">updatetime,</if>
-         </trim>
+        </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="title != null and title != ''">#{title},</if>
             <if test="status != null">#{status},</if>
@@ -52,7 +53,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="color != null">#{color},</if>
             <if test="createtime != null">#{createtime},</if>
             <if test="updatetime != null">#{updatetime},</if>
-         </trim>
+        </trim>
     </insert>
 
     <update id="updateBlogEssay" parameterType="BlogEssay">
@@ -69,11 +70,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </update>
 
     <delete id="deleteBlogEssayById" parameterType="String">
-        delete from blog_essay where id = #{id}
+        delete
+        from blog_essay
+        where id = #{id}
     </delete>
 
     <delete id="deleteBlogEssayByIds" parameterType="String">
-        delete from blog_essay where id in 
+        delete from blog_essay where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>

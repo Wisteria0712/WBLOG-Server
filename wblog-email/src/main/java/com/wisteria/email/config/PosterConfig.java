@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 /**
  * 邮件发送配置
  *
- * @author 
+ * @author
  */
 @Component("posterConfig")
 public class PosterConfig {

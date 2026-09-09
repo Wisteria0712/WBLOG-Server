@@ -1,19 +1,19 @@
 package com.wisteria.cms.mapper;
 
-import java.util.List;
 import com.wisteria.cms.domain.BlogClassify;
+
+import java.util.List;
 
 /**
  * 分类管理Mapper接口
- * 
- * @author 
+ *
+ * @author
  * @date 2025-09-15
  */
-public interface BlogClassifyMapper 
-{
+public interface BlogClassifyMapper {
     /**
      * 查询分类管理
-     * 
+     *
      * @param id 分类管理主键
      * @return 分类管理
      */
@@ -21,7 +21,7 @@ public interface BlogClassifyMapper
 
     /**
      * 查询分类管理列表
-     * 
+     *
      * @param blogClassify 分类管理
      * @return 分类管理集合
      */
@@ -29,7 +29,7 @@ public interface BlogClassifyMapper
 
     /**
      * 新增分类管理
-     * 
+     *
      * @param blogClassify 分类管理
      * @return 结果
      */
@@ -37,7 +37,7 @@ public interface BlogClassifyMapper
 
     /**
      * 修改分类管理
-     * 
+     *
      * @param blogClassify 分类管理
      * @return 结果
      */
@@ -45,7 +45,7 @@ public interface BlogClassifyMapper
 
     /**
      * 删除分类管理
-     * 
+     *
      * @param id 分类管理主键
      * @return 结果
      */
@@ -53,7 +53,7 @@ public interface BlogClassifyMapper
 
     /**
      * 批量删除分类管理
-     * 
+     *
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */

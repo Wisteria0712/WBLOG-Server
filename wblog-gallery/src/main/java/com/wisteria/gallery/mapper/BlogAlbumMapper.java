@@ -1,19 +1,19 @@
 package com.wisteria.gallery.mapper;
 
-import java.util.List;
 import com.wisteria.gallery.domain.BlogAlbum;
+
+import java.util.List;
 
 /**
  * 博客相册Mapper接口
- * 
- * @author 
+ *
+ * @author
  * @date 2025-10-02
  */
-public interface BlogAlbumMapper 
-{
+public interface BlogAlbumMapper {
     /**
      * 查询博客相册
-     * 
+     *
      * @param id 博客相册主键
      * @return 博客相册
      */
@@ -21,7 +21,7 @@ public interface BlogAlbumMapper
 
     /**
      * 查询博客相册列表
-     * 
+     *
      * @param blogAlbum 博客相册
      * @return 博客相册集合
      */
@@ -29,7 +29,7 @@ public interface BlogAlbumMapper
 
     /**
      * 新增博客相册
-     * 
+     *
      * @param blogAlbum 博客相册
      * @return 结果
      */
@@ -37,7 +37,7 @@ public interface BlogAlbumMapper
 
     /**
      * 修改博客相册
-     * 
+     *
      * @param blogAlbum 博客相册
      * @return 结果
      */
@@ -45,7 +45,7 @@ public interface BlogAlbumMapper
 
     /**
      * 删除博客相册
-     * 
+     *
      * @param id 博客相册主键
      * @return 结果
      */
@@ -53,7 +53,7 @@ public interface BlogAlbumMapper
 
     /**
      * 批量删除博客相册
-     * 
+     *
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */

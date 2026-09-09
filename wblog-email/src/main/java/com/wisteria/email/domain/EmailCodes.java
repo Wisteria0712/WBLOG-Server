@@ -1,14 +1,14 @@
 package com.wisteria.email.domain;
 
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.wisteria.common.annotation.Excel;
 import com.wisteria.common.core.domain.BaseEntity;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
  * 邮箱验证码管理对象 email_codes
  *
- * @author 
+ * @author
  * @date 2025-10-02
  */
 public class EmailCodes extends BaseEntity {

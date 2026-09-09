@@ -1,14 +1,14 @@
 package com.wisteria.cms.domain;
 
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.wisteria.common.annotation.Excel;
 import com.wisteria.common.core.domain.BaseEntity;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
  * 标签管理对象 blog_tag
  *
- * @author 
+ * @author
  * @date 2025-09-15
  */
 public class BlogTag extends BaseEntity {

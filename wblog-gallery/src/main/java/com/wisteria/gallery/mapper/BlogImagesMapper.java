@@ -1,19 +1,19 @@
 package com.wisteria.gallery.mapper;
 
-import java.util.List;
 import com.wisteria.gallery.domain.BlogImages;
+
+import java.util.List;
 
 /**
  * 图片管理Mapper接口
- * 
- * @author 
+ *
+ * @author
  * @date 2025-10-02
  */
-public interface BlogImagesMapper 
-{
+public interface BlogImagesMapper {
     /**
      * 查询图片管理
-     * 
+     *
      * @param id 图片管理主键
      * @return 图片管理
      */
@@ -21,7 +21,7 @@ public interface BlogImagesMapper
 
     /**
      * 查询图片管理列表
-     * 
+     *
      * @param blogImages 图片管理
      * @return 图片管理集合
      */
@@ -29,7 +29,7 @@ public interface BlogImagesMapper
 
     /**
      * 新增图片管理
-     * 
+     *
      * @param blogImages 图片管理
      * @return 结果
      */
@@ -37,7 +37,7 @@ public interface BlogImagesMapper
 
     /**
      * 修改图片管理
-     * 
+     *
      * @param blogImages 图片管理
      * @return 结果
      */
@@ -45,7 +45,7 @@ public interface BlogImagesMapper
 
     /**
      * 删除图片管理
-     * 
+     *
      * @param id 图片管理主键
      * @return 结果
      */
@@ -53,7 +53,7 @@ public interface BlogImagesMapper
 
     /**
      * 批量删除图片管理
-     * 
+     *
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */

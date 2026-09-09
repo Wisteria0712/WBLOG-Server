@@ -1,19 +1,19 @@
 package com.wisteria.cms.service;
 
-import java.util.List;
 import com.wisteria.cms.domain.BlogColumn;
+
+import java.util.List;
 
 /**
  * 专栏管理Service接口
- * 
- * @author 
+ *
+ * @author
  * @date 2025-09-15
  */
-public interface IBlogColumnService 
-{
+public interface IBlogColumnService {
     /**
      * 查询专栏管理
-     * 
+     *
      * @param id 专栏管理主键
      * @return 专栏管理
      */
@@ -21,7 +21,7 @@ public interface IBlogColumnService
 
     /**
      * 查询专栏管理列表
-     * 
+     *
      * @param blogColumn 专栏管理
      * @return 专栏管理集合
      */
@@ -29,7 +29,7 @@ public interface IBlogColumnService
 
     /**
      * 新增专栏管理
-     * 
+     *
      * @param blogColumn 专栏管理
      * @return 结果
      */
@@ -37,7 +37,7 @@ public interface IBlogColumnService
 
     /**
      * 修改专栏管理
-     * 
+     *
      * @param blogColumn 专栏管理
      * @return 结果
      */
@@ -45,7 +45,7 @@ public interface IBlogColumnService
 
     /**
      * 批量删除专栏管理
-     * 
+     *
      * @param ids 需要删除的专栏管理主键集合
      * @return 结果
      */
@@ -53,7 +53,7 @@ public interface IBlogColumnService
 
     /**
      * 删除专栏管理信息
-     * 
+     *
      * @param id 专栏管理主键
      * @return 结果
      */

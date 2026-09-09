@@ -1,9 +1,9 @@
 # 项目相关配置
-ruoyi:
+wblog:
   # 名称
   name: Wisteria's Blog
   # 版本
-  version: 3.8.9
+  version: 1.0.0
   # 版权年份
   copyrightYear: 2025
   # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
@@ -11,7 +11,7 @@ ruoyi:
   # 获取ip地址开关
   addressEnabled: false
   # 验证码类型 math 数字计算 char 字符验证
-  captchaType: math
+  captchaType: char
 
 # 开发环境配置
 server:
@@ -91,8 +91,8 @@ spring:
   mail:
     host: smtp.qq.com
     port: 465
-    username: 
-    password: 
+    username:
+    password:
     default-encoding: UTF-8
     properties:
       mail:

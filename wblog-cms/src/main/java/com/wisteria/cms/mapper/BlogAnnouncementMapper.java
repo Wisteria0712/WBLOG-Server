@@ -1,19 +1,19 @@
 package com.wisteria.cms.mapper;
 
-import java.util.List;
 import com.wisteria.cms.domain.BlogAnnouncement;
+
+import java.util.List;
 
 /**
  * 公告管理Mapper接口
- * 
- * @author 
+ *
+ * @author
  * @date 2025-10-02
  */
-public interface BlogAnnouncementMapper 
-{
+public interface BlogAnnouncementMapper {
     /**
      * 查询公告管理
-     * 
+     *
      * @param id 公告管理主键
      * @return 公告管理
      */
@@ -21,7 +21,7 @@ public interface BlogAnnouncementMapper
 
     /**
      * 查询公告管理列表
-     * 
+     *
      * @param blogAnnouncement 公告管理
      * @return 公告管理集合
      */
@@ -29,7 +29,7 @@ public interface BlogAnnouncementMapper
 
     /**
      * 新增公告管理
-     * 
+     *
      * @param blogAnnouncement 公告管理
      * @return 结果
      */
@@ -37,7 +37,7 @@ public interface BlogAnnouncementMapper
 
     /**
      * 修改公告管理
-     * 
+     *
      * @param blogAnnouncement 公告管理
      * @return 结果
      */
@@ -45,7 +45,7 @@ public interface BlogAnnouncementMapper
 
     /**
      * 删除公告管理
-     * 
+     *
      * @param id 公告管理主键
      * @return 结果
      */
@@ -53,7 +53,7 @@ public interface BlogAnnouncementMapper
 
     /**
      * 批量删除公告管理
-     * 
+     *
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */

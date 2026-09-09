@@ -1,14 +1,14 @@
 package com.wisteria.guestbook.mapper;
 
-import java.util.List;
-
 import com.wisteria.guestbook.domain.BlogGuestbook;
 import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 /**
  * 留言管理Mapper接口
  *
- * @author 
+ * @author
  * @date 2025-10-02
  */
 public interface BlogGuestbookMapper {

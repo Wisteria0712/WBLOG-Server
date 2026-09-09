@@ -1,11 +1,5 @@
 package com.wisteria.framework.web.service;
 
-import com.wisteria.email.domain.EmailCodes;
-import com.wisteria.email.mapper.EmailCodesMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import com.wisteria.common.constant.CacheConstants;
 import com.wisteria.common.constant.Constants;
 import com.wisteria.common.constant.UserConstants;
@@ -14,14 +8,20 @@ import com.wisteria.common.core.domain.model.RegisterBody;
 import com.wisteria.common.core.redis.RedisCache;
 import com.wisteria.common.exception.user.CaptchaException;
 import com.wisteria.common.exception.user.CaptchaExpireException;
+import com.wisteria.common.utils.DateUtils;
 import com.wisteria.common.utils.MessageUtils;
 import com.wisteria.common.utils.SecurityUtils;
 import com.wisteria.common.utils.StringUtils;
-import com.wisteria.common.utils.DateUtils;
+import com.wisteria.email.domain.EmailCodes;
+import com.wisteria.email.mapper.EmailCodesMapper;
 import com.wisteria.framework.manager.AsyncManager;
 import com.wisteria.framework.manager.factory.AsyncFactory;
 import com.wisteria.system.service.ISysConfigService;
 import com.wisteria.system.service.ISysUserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 /**
  * 注册校验方法

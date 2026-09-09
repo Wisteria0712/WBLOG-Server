@@ -1,33 +1,25 @@
 package com.wisteria.email.controller;
 
-import java.util.List;
-import javax.servlet.http.HttpServletResponse;
-
 import com.wisteria.common.annotation.Anonymous;
-import org.apache.commons.lang3.RandomStringUtils;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.wisteria.common.annotation.Log;
 import com.wisteria.common.core.controller.BaseController;
 import com.wisteria.common.core.domain.AjaxResult;
+import com.wisteria.common.core.page.TableDataInfo;
 import com.wisteria.common.enums.BusinessType;
+import com.wisteria.common.utils.poi.ExcelUtil;
 import com.wisteria.email.domain.EmailCodes;
 import com.wisteria.email.service.IEmailCodesService;
-import com.wisteria.common.utils.poi.ExcelUtil;
-import com.wisteria.common.core.page.TableDataInfo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
 /**
  * 邮箱验证码管理Controller
  *
- * @author 
+ * @author
  * @date 2025-10-02
  */
 @Anonymous

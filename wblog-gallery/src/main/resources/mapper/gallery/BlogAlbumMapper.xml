@@ -1,27 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.wisteria.gallery.mapper.BlogAlbumMapper">
-    
+
     <resultMap type="BlogAlbum" id="BlogAlbumResult">
-        <result property="id"    column="id"    />
-        <result property="title"    column="title"    />
-        <result property="status"    column="status"    />
+        <result property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="status" column="status"/>
     </resultMap>
 
     <sql id="selectBlogAlbumVo">
-        select id, title, status from blog_album
+        select id, title, status
+        from blog_album
     </sql>
 
     <select id="selectBlogAlbumList" parameterType="BlogAlbum" resultMap="BlogAlbumResult">
         <include refid="selectBlogAlbumVo"/>
-        <where>  
-            <if test="title != null  and title != ''"> and title = #{title}</if>
-            <if test="status != null  and status != ''"> and status = #{status}</if>
+        <where>
+            <if test="title != null  and title != ''">and title = #{title}</if>
+            <if test="status != null  and status != ''">and status = #{status}</if>
         </where>
     </select>
-    
+
     <select id="selectBlogAlbumById" parameterType="Long" resultMap="BlogAlbumResult">
         <include refid="selectBlogAlbumVo"/>
         where id = #{id}
@@ -32,11 +33,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="title != null and title != ''">title,</if>
             <if test="status != null and status != ''">status,</if>
-         </trim>
+        </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="title != null and title != ''">#{title},</if>
             <if test="status != null and status != ''">#{status},</if>
-         </trim>
+        </trim>
     </insert>
 
     <update id="updateBlogAlbum" parameterType="BlogAlbum">
@@ -49,11 +50,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </update>
 
     <delete id="deleteBlogAlbumById" parameterType="Long">
-        delete from blog_album where id = #{id}
+        delete
+        from blog_album
+        where id = #{id}
     </delete>
 
     <delete id="deleteBlogAlbumByIds" parameterType="String">
-        delete from blog_album where id in 
+        delete from blog_album where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>

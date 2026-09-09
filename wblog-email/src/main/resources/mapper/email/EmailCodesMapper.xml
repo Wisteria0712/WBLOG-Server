@@ -1,29 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.wisteria.email.mapper.EmailCodesMapper">
-    
+
     <resultMap type="EmailCodes" id="EmailCodesResult">
-        <result property="email"    column="email"    />
-        <result property="code"    column="code"    />
-        <result property="createTime"    column="create_time"    />
-        <result property="status"    column="status"    />
+        <result property="email" column="email"/>
+        <result property="code" column="code"/>
+        <result property="createTime" column="create_time"/>
+        <result property="status" column="status"/>
     </resultMap>
 
     <sql id="selectEmailCodesVo">
-        select email, code, create_time, status from email_codes
+        select email, code, create_time, status
+        from email_codes
     </sql>
 
     <select id="selectEmailCodesList" parameterType="EmailCodes" resultMap="EmailCodesResult">
         <include refid="selectEmailCodesVo"/>
-        <where>  
-            <if test="email != null  and email != ''"> and email = #{email}</if>
-            <if test="code != null  and code != ''"> and code = #{code}</if>
-            <if test="status != null "> and status = #{status}</if>
+        <where>
+            <if test="email != null  and email != ''">and email = #{email}</if>
+            <if test="code != null  and code != ''">and code = #{code}</if>
+            <if test="status != null ">and status = #{status}</if>
         </where>
     </select>
-    
+
     <select id="selectEmailCodesByEmail" parameterType="String" resultMap="EmailCodesResult">
         <include refid="selectEmailCodesVo"/>
         where email = #{email}
@@ -38,13 +39,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="code != null">code,</if>
             <if test="createTime != null">create_time,</if>
             <if test="status != null">status,</if>
-         </trim>
+        </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="email != null">#{email},</if>
             <if test="code != null">#{code},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="status != null">#{status},</if>
-         </trim>
+        </trim>
     </insert>
 
     <update id="updateEmailCodes" parameterType="EmailCodes">
@@ -58,11 +59,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </update>
 
     <delete id="deleteEmailCodesByEmail" parameterType="String">
-        delete from email_codes where email = #{email}
+        delete
+        from email_codes
+        where email = #{email}
     </delete>
 
     <delete id="deleteEmailCodesByEmails" parameterType="String">
-        delete from email_codes where email in 
+        delete from email_codes where email in
         <foreach item="email" collection="array" open="(" separator="," close=")">
             #{email}
         </foreach>

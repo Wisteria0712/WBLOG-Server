@@ -5,38 +5,56 @@
 <mapper namespace="com.wisteria.config.mapper.BlogConfigMapper">
 
     <resultMap type="BlogConfig" id="BlogConfigResult">
-        <result property="id"    column="id"    />
-        <result property="avatar"    column="avatar"    />
-        <result property="motto"    column="motto"    />
-        <result property="siteName"    column="site_name"    />
-        <result property="bloggerName"    column="blogger_name"    />
-        <result property="commentEnabled"    column="comment_enabled"    />
-        <result property="noteEnabled"    column="note_enabled"    />
-        <result property="friendLinkEnabled"    column="friend_link_enabled"    />
-        <result property="albumEnabled"    column="album_enabled"    />
-        <result property="introBgImg"    column="intro_bg_img"    />
-        <result property="personalSite"    column="personal_site"    />
-        <result property="filingInformation"    column="filing_information"    />
+        <result property="id" column="id"/>
+        <result property="avatar" column="avatar"/>
+        <result property="motto" column="motto"/>
+        <result property="siteName" column="site_name"/>
+        <result property="bloggerName" column="blogger_name"/>
+        <result property="commentEnabled" column="comment_enabled"/>
+        <result property="noteEnabled" column="note_enabled"/>
+        <result property="friendLinkEnabled" column="friend_link_enabled"/>
+        <result property="albumEnabled" column="album_enabled"/>
+        <result property="introBgImg" column="intro_bg_img"/>
+        <result property="personalSite" column="personal_site"/>
+        <result property="filingInformation" column="filing_information"/>
     </resultMap>
 
     <sql id="selectBlogConfigVo">
-        select id, avatar, motto, site_name, blogger_name, comment_enabled, note_enabled, friend_link_enabled, album_enabled, intro_bg_img, personal_site, filing_information from blog_config
+        select id,
+               avatar,
+               motto,
+               site_name,
+               blogger_name,
+               comment_enabled,
+               note_enabled,
+               friend_link_enabled,
+               album_enabled,
+               intro_bg_img,
+               personal_site,
+               filing_information
+        from blog_config
     </sql>
 
     <select id="selectBlogConfigList" parameterType="BlogConfig" resultMap="BlogConfigResult">
         <include refid="selectBlogConfigVo"/>
         <where>
-            <if test="avatar != null  and avatar != ''"> and avatar = #{avatar}</if>
-            <if test="motto != null  and motto != ''"> and motto = #{motto}</if>
-            <if test="siteName != null  and siteName != ''"> and site_name like concat('%', #{siteName}, '%')</if>
-            <if test="bloggerName != null  and bloggerName != ''"> and blogger_name like concat('%', #{bloggerName}, '%')</if>
-            <if test="commentEnabled != null  and commentEnabled != ''"> and comment_enabled = #{commentEnabled}</if>
-            <if test="noteEnabled != null  and noteEnabled != ''"> and note_enabled = #{noteEnabled}</if>
-            <if test="friendLinkEnabled != null  and friendLinkEnabled != ''"> and friend_link_enabled = #{friendLinkEnabled}</if>
-            <if test="albumEnabled != null  and albumEnabled != ''"> and album_enabled = #{albumEnabled}</if>
-            <if test="introBgImg != null  and introBgImg != ''"> and intro_bg_img = #{introBgImg}</if>
-            <if test="personalSite != null  and personalSite != ''"> and personal_site = #{personalSite}</if>
-            <if test="filingInformation != null  and filingInformation != ''"> and filing_information = #{filingInformation}</if>
+            <if test="avatar != null  and avatar != ''">and avatar = #{avatar}</if>
+            <if test="motto != null  and motto != ''">and motto = #{motto}</if>
+            <if test="siteName != null  and siteName != ''">and site_name like concat('%', #{siteName}, '%')</if>
+            <if test="bloggerName != null  and bloggerName != ''">and blogger_name like concat('%', #{bloggerName},
+                '%')
+            </if>
+            <if test="commentEnabled != null  and commentEnabled != ''">and comment_enabled = #{commentEnabled}</if>
+            <if test="noteEnabled != null  and noteEnabled != ''">and note_enabled = #{noteEnabled}</if>
+            <if test="friendLinkEnabled != null  and friendLinkEnabled != ''">and friend_link_enabled =
+                #{friendLinkEnabled}
+            </if>
+            <if test="albumEnabled != null  and albumEnabled != ''">and album_enabled = #{albumEnabled}</if>
+            <if test="introBgImg != null  and introBgImg != ''">and intro_bg_img = #{introBgImg}</if>
+            <if test="personalSite != null  and personalSite != ''">and personal_site = #{personalSite}</if>
+            <if test="filingInformation != null  and filingInformation != ''">and filing_information =
+                #{filingInformation}
+            </if>
         </where>
     </select>
 
@@ -94,7 +112,9 @@
     </update>
 
     <delete id="deleteBlogConfigById" parameterType="Long">
-        delete from blog_config where id = #{id}
+        delete
+        from blog_config
+        where id = #{id}
     </delete>
 
     <delete id="deleteBlogConfigByIds" parameterType="String">

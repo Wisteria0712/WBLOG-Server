@@ -1,16 +1,5 @@
 package com.wisteria.system.service.impl;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-import javax.validation.Validator;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.CollectionUtils;
 import com.wisteria.common.annotation.DataScope;
 import com.wisteria.common.constant.UserConstants;
 import com.wisteria.common.core.domain.entity.SysRole;
@@ -23,14 +12,21 @@ import com.wisteria.common.utils.spring.SpringUtils;
 import com.wisteria.system.domain.SysPost;
 import com.wisteria.system.domain.SysUserPost;
 import com.wisteria.system.domain.SysUserRole;
-import com.wisteria.system.mapper.SysPostMapper;
-import com.wisteria.system.mapper.SysRoleMapper;
-import com.wisteria.system.mapper.SysUserMapper;
-import com.wisteria.system.mapper.SysUserPostMapper;
-import com.wisteria.system.mapper.SysUserRoleMapper;
+import com.wisteria.system.mapper.*;
 import com.wisteria.system.service.ISysConfigService;
 import com.wisteria.system.service.ISysDeptService;
 import com.wisteria.system.service.ISysUserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
+
+import javax.validation.Validator;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 用户 业务层处理

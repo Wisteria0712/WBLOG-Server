@@ -1,13 +1,13 @@
 package com.wisteria.cms.service;
 
-import java.util.List;
-
 import com.wisteria.cms.domain.BlogArticle;
+
+import java.util.List;
 
 /**
  * 文章管理Service接口
  *
- * @author 
+ * @author
  * @date 2025-09-26
  */
 public interface IBlogArticleService {

@@ -1,13 +1,13 @@
 package com.wisteria.config.service;
 
-import java.util.List;
-
 import com.wisteria.config.domain.BlogConfig;
+
+import java.util.List;
 
 /**
  * 全局配置Service接口
  *
- * @author 
+ * @author
  * @date 2025-10-03
  */
 public interface IBlogConfigService {

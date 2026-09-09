@@ -1,13 +1,13 @@
 package com.wisteria.guestbook.service;
 
-import java.util.List;
-
 import com.wisteria.guestbook.domain.BlogGuestbook;
+
+import java.util.List;
 
 /**
  * 留言管理Service接口
  *
- * @author 
+ * @author
  * @date 2025-10-02
  */
 public interface IBlogGuestbookService {
