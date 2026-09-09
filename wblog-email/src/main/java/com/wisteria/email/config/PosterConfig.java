@@ -19,7 +19,7 @@ public class PosterConfig {
     /**
      * 管理员名称
      */
-    @Value("${ruoyi.name}")
+    @Value("${wblog.name}")
     private String adminName;
 
     public String getSendUserName() {
