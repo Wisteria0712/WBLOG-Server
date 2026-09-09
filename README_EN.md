@@ -51,6 +51,24 @@ in.
 - Database: **MySQL** (schema `wblog`)
 - File storage: local disk (configurable)
 
+<table>
+  <tr>
+    <td>Name</td>
+    <td>Gitee</td>
+    <td>Github</td>
+  </tr>
+  <tr>  
+    <td>WBLOG-Server</td>
+    <td>https://gitee.com/wisterialee/wblog-server</td>
+    <td>https://github.com/Wisteria0712/WBLOG-Server</td>
+  </tr>
+  <tr>
+    <td>WBLOG-Front</td>
+    <td>https://gitee.com/wisterialee/wblog-front</td>
+    <td>https://github.com/Wisteria0712/WBLOG-Front</td>
+  </tr>
+</table>
+
 ---
 
 ## Features

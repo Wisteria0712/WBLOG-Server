@@ -46,6 +46,24 @@ WBLOG-Server 是 WBLOG 博客系统的**后端服务**，基于 Spring Boot + My
 - 数据库：**MySQL**（库名 `wblog`）
 - 文件存储：本地磁盘（可配置）
 
+<table>
+  <tr>
+    <td>名称</td>
+    <td>Gitee</td>
+    <td>Github</td>
+  </tr>
+  <tr>  
+    <td>WBLOG-Server</td>
+    <td>https://gitee.com/wisterialee/wblog-server</td>
+    <td>https://github.com/Wisteria0712/WBLOG-Server</td>
+  </tr>
+  <tr>
+    <td>WBLOG-Front</td>
+    <td>https://gitee.com/wisterialee/wblog-front</td>
+    <td>https://github.com/Wisteria0712/WBLOG-Front</td>
+  </tr>
+</table>
+
 ---
 
 ## 系统功能
